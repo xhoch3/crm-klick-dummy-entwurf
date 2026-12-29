@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>XHoch3 Leitstelle Interessenten (Klick-Dummy)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nacht:#0D2429; --text:#243437; --petrol:#15707D; --tuerkis:#7FD0DA; --eis:#E6F2F3;
+  --sand:#F2EDE4; --creme:#FAF8F4; --gold:#C9A24B; --rot:#B5483A; --gruen:#3E8B63; --gelb:#C9A24B;
+  --line:#E4DED2; --r:24px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--creme);font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%}
+h1,h2,h3,.disp{font-family:Archivo,Impact,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:0;color:var(--nacht)}
+button{font:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:20;background:var(--nacht);color:#fff}
+.top-in{max-width:1240px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-family:Archivo,sans-serif;font-weight:800;font-size:20px;letter-spacing:.06em;color:#fff;display:flex;align-items:baseline;gap:10px}
+.logo sup{color:var(--gold);font-size:.7em}
+.logo small{font-family:Inter,sans-serif;font-weight:500;font-size:12px;letter-spacing:.04em;text-transform:none;color:var(--tuerkis);opacity:.9}
+.btn{border:0;border-radius:999px;padding:10px 20px;font-weight:600;background:var(--petrol);color:#fff}
+.btn:hover{filter:brightness(1.1)}
+.btn.gold{background:var(--gold);color:var(--nacht)}
+.btn.ghost{background:transparent;color:var(--petrol);border:1.5px solid var(--petrol)}
+.btn.small{padding:6px 14px;font-size:13px}
+.testbar{background:var(--gold);color:var(--nacht);font-size:13px;font-weight:600;text-align:center;padding:6px 12px}
+main{max-width:1500px;margin:0 auto;padding:24px 28px 90px}
+.hello{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.hello h1{font-size:30px}
+.hello p{margin:4px 0 0;color:#5b6d70}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;text-align:left;border-left:6px solid var(--petrol)}
+.kpi:hover{box-shadow:0 6px 20px rgba(13,36,41,.08)}
+.kpi b{display:block;font-family:Archivo,sans-serif;font-size:38px;line-height:1;color:var(--nacht)}
+.kpi span{font-size:13px;color:#5b6d70}
+.kpi.red{border-left-color:var(--rot)} .kpi.gold{border-left-color:var(--gold)} .kpi.green{border-left-color:var(--gruen)}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin-bottom:18px}
+.card h2{font-size:15px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.card h2 .count{background:var(--eis);color:var(--petrol);border-radius:999px;padding:2px 10px;font-size:12px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 8px;border-top:1px solid var(--line);cursor:pointer;border-radius:12px}
+.row:first-of-type{border-top:0}
+.row:hover{background:var(--creme)}
+.row .nm{font-weight:600;color:var(--nacht)}
+.row .sub{font-size:13px;color:#667a7d}
+.row .grow{flex:1;min-width:0}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--eis);color:var(--petrol);white-space:nowrap}
+.chip.red{background:#f6e1dd;color:var(--rot)} .chip.gold{background:#f4ead2;color:#8a6a1c} .chip.green{background:#dcefe4;color:var(--gruen)} .chip.grey{background:#ece9e2;color:#6b6a63}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.empty{color:#7a8a8c;padding:10px 4px;font-size:14px}
+.bar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}
+.bar i{display:block;height:10px;border-radius:6px;background:var(--petrol)}
+.bar .lbl{width:112px;flex:none}
+.bar .n{width:20px;text-align:right;font-weight:600}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.toolbar input,.toolbar select,.f input,.f select,.f textarea{font:inherit;color:var(--text);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:9px 12px}
+.toolbar input{min-width:200px;flex:1}
+.seg{display:inline-flex;background:var(--sand);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:7px 16px;border-radius:999px;font-weight:600;color:#5b6d70}
+.seg button.on{background:#fff;color:var(--nacht);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.table{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.trow{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,.9fr) minmax(0,1.1fr) minmax(0,2fr) minmax(0,1fr) minmax(0,.8fr);gap:12px;padding:13px 20px;border-top:1px solid var(--line);align-items:center;cursor:pointer}
+.trow:hover{background:var(--creme)}
+.thead{background:var(--sand);cursor:default;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6b6a63;border-top:0}
+.thead:hover{background:var(--sand)}
+.board{display:grid;grid-template-columns:repeat(6,minmax(262px,1fr));gap:14px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity}
+.col{background:var(--sand);border-radius:var(--r);padding:12px;min-height:260px;scroll-snap-align:start}
+.col.over{outline:3px dashed var(--petrol)}
+.col h3{font-size:13px;padding:4px 6px 10px;display:flex;justify-content:space-between}
+.bcard{background:#fff;border-radius:18px;padding:12px 14px;margin-bottom:10px;cursor:pointer;border:1px solid var(--line)}
+.bcard:hover{box-shadow:0 6px 18px rgba(13,36,41,.1)}
+.bcard .nm{font-weight:600;color:var(--nacht)}
+.bcard .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.veil{position:fixed;inset:0;background:rgba(13,36,41,.5);z-index:40;display:flex;justify-content:flex-end}
+.veil.center{justify-content:center;align-items:center;padding:16px}
+.panel{background:var(--creme);width:min(560px,100%);height:100%;overflow-y:auto;padding:24px 24px 40px}
+.modal{background:var(--creme);width:min(560px,100%);max-height:94vh;overflow-y:auto;border-radius:var(--r);padding:24px}
+.panel h2,.modal h2{font-size:20px}
+.close{float:right;background:#fff;border:1px solid var(--line);border-radius:50%;width:36px;height:36px;font-size:18px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-top:14px}
+.sec h3{font-size:12px;letter-spacing:.08em;margin-bottom:10px;color:var(--petrol)}
+.f{display:grid;gap:10px}
+.f label{font-size:13px;font-weight:600;color:var(--nacht);display:grid;gap:4px}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f label.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.f label.chk input{margin-top:3px}
+.log{border-left:3px solid var(--tuerkis);margin-left:6px;padding-left:14px}
+.log div{margin-bottom:12px;font-size:14px;position:relative}
+.log div:before{content:"";position:absolute;left:-21px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--petrol);border:2px solid #fff}
+.log small{color:#7a8a8c;display:block}
+.hint{background:var(--eis);border-radius:16px;padding:10px 14px;font-size:13px;color:#33565c}
+.hint.warn{background:#f4ead2;color:#6e5413}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--nacht);color:#fff;padding:12px 22px;border-radius:999px;z-index:60;font-weight:600;box-shadow:0 8px 28px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.flow{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin:12px 0}
+.flow .node{flex:1;min-width:150px;background:#fff;border:1.5px solid var(--petrol);border-radius:18px;padding:12px 14px;font-size:13px}
+.flow .node b{display:block;color:var(--nacht);margin-bottom:2px}
+.flow .node.dummy{border-style:dashed;background:var(--sand)}
+.flow .arrow{align-self:center;color:var(--gold);font-weight:800;font-size:22px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#6b6a63;padding:8px 10px;background:var(--sand)}
+.tbl td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+.tag{font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;background:#f4ead2;color:#6e5413;white-space:nowrap}
+.tag.ok{background:#dcefe4;color:var(--gruen)}
+.page-anb h2{margin:0 0 8px}
+.track{flex:1;min-width:0;display:block;background:var(--sand);border-radius:6px;height:12px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:6px;min-width:3px}
+.bar .lbl{width:112px;flex:none}
+.frow{margin:14px 0}.fl{font-size:14px;color:var(--nacht)}.fl span{color:#7a8a8c;font-size:12px;margin-left:6px}
+.fbar{display:flex;align-items:center;gap:12px;margin-top:5px}.fbar .track{height:20px}.fn{width:92px;flex:none;font-size:12px;color:#7a8a8c}.fn b{font-size:15px;color:var(--nacht)}
+.tbl{word-break:break-word}
+main,.card{min-width:0}
+html,body{overflow-x:hidden}
+.page-anb p,.page-anb li{max-width:90ch}
+.foot{margin-top:30px;color:#7a8a8c;font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.link{background:none;border:0;color:var(--petrol);text-decoration:underline;padding:0}
+
+.strip{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px;padding-bottom:4px}
+.stg{flex:1 0 auto;min-width:118px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:9px 14px;text-align:left}
+.stg b{font-family:Archivo,sans-serif;font-size:24px;color:var(--nacht);display:block;line-height:1.1}
+.stg span{font-size:12px;color:#5b6d70}.stg i{font-style:normal;color:var(--rot);font-weight:700;font-size:12px}
+.col h3 small{display:block;font-family:Inter,sans-serif;text-transform:none;letter-spacing:0;font-weight:400;color:#6b6a63;font-size:12px;margin-top:2px}
+.bcard.od{border-left:5px solid var(--rot)}
+.bcard .tp{font-size:13px;color:#667a7d;margin-top:2px}
+.av{width:24px;height:24px;border-radius:50%;background:var(--nacht);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.av.none{background:#c9c4b8}
+.cfoot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px;font-size:12px;color:#7a8a8c}
+.bcard .chip,.trow .chip{white-space:normal}
+.cfoot{flex-wrap:wrap}.cfoot .btn{white-space:nowrap}
+.col .h2{font-size:12px;color:#6b6a63;margin:-4px 6px 8px}.col .flags{display:flex;gap:6px;flex-wrap:wrap;margin:0 6px 10px;min-height:4px}
+.chk2{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-weight:600;color:#5b6d70;cursor:pointer}
+.chk2 input{margin:0;min-width:0;flex:none;width:16px;height:16px;padding:0}
+.cfoot .x{background:none;border:0;color:#8a6a6a;font-size:12px;text-decoration:underline;padding:4px}
+.lane{margin-top:14px;min-height:0}
+.lane .lr{display:flex;align-items:center;gap:10px;padding:8px 6px;border-top:1px solid var(--line);font-size:14px}
+@media(max-width:900px){
+  .board{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%}
+  .kpis{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+  .thead{display:none}
+  .hello h1{font-size:24px}
+  .f .two{grid-template-columns:1fr}
+  .card{padding:16px 14px}
+  .tbl th,.tbl td{padding:6px 5px;font-size:12px}
+  .tbl th{font-size:10px}
+  .flow .arrow{transform:rotate(90deg);width:100%;text-align:center}
+  .flow .node{min-width:0;flex-basis:100%}
+  .bar .lbl{width:84px}
+  .fn{width:76px}
+  .tbl th{word-break:normal}
+  .stack,.stack tbody,.stack tr,.stack td{display:block;width:100%}
+  .stack tr:first-child{display:none}
+  .stack tr{border:1px solid var(--line);border-radius:14px;margin:8px 0;padding:4px 0}
+  .stack td{border-top:0;padding:3px 12px;font-size:13px}
+  .stack td:first-child{font-weight:700;color:var(--nacht)}
+  .panel{padding:18px 14px 40px}
+  .kpi b{font-size:30px}
+  .kpi{padding:14px}
+}
+
+.app{display:flex;min-height:100vh}
+.side{width:224px;flex:none;background:var(--nacht);color:#cfe3e5;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:20px 12px}
+.brand{font-family:Archivo,sans-serif;font-weight:800;font-size:21px;letter-spacing:.06em;color:#fff;padding:4px 12px 22px}
+.brand sup{color:var(--gold);font-size:.7em}
+.brand small{display:block;font-family:Inter,sans-serif;font-size:12px;color:var(--tuerkis);letter-spacing:.04em;font-weight:500;margin-top:2px}
+.side nav{display:flex;flex-direction:column;gap:2px}
+.side nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 12px;border-radius:12px;background:none;border:0;color:#cfe3e5;font-weight:600;font-size:15px}
+.side nav button svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.side nav button.on{background:var(--petrol);color:#fff}
+.side nav button:hover{background:rgba(255,255,255,.09)}
+.bdg{margin-left:auto;font-style:normal;background:var(--gold);color:var(--nacht);border-radius:999px;font-size:12px;padding:1px 8px;font-weight:700}
+.bdg.red{background:var(--rot);color:#fff}.bdg:empty{display:none}
+.sidefoot{margin-top:auto;font-size:12px;color:#8fb0b4;padding:12px}
+.content{flex:1;min-width:0}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 28px;border-bottom:1px solid var(--line);background:var(--creme);position:sticky;top:0;z-index:20}
+.mlogo{display:none;font-family:Archivo,sans-serif;font-weight:800;font-size:19px;letter-spacing:.06em;color:var(--nacht)}
+.mlogo sup{color:var(--gold);font-size:.7em}
+.pill{background:var(--eis);color:var(--petrol);font-weight:700;font-size:12px;padding:4px 12px;border-radius:999px}
+.stepper{display:flex;gap:4px;margin-top:14px;overflow-x:auto;padding-bottom:2px}
+.stp{flex:1 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600;color:#5b6d70}
+.stp.done{background:var(--eis);color:var(--petrol)}.stp.on{background:var(--petrol);color:#fff;border-color:var(--petrol)}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font-weight:600;color:#5b6d70}
+.tabs button.on{color:var(--nacht);border-bottom-color:var(--petrol)}
+.tabs .tn{display:inline-block;margin-left:6px;background:var(--sand);border-radius:999px;font-size:12px;padding:0 8px;color:#6b6a63}
+.tabs .tn.red{background:#f6e1dd;color:var(--rot)}
+.thead button{background:none;border:0;padding:0;font:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit;text-align:left;cursor:pointer;font-weight:700}
+.who{display:flex;align-items:center;gap:10px;min-width:0}
+.who .ph{width:34px;height:34px;border-radius:50%;flex:none;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.who .t{min-width:0}.who .t b{display:block;color:var(--nacht);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who .t span{display:block;font-size:13px;color:#667a7d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mut{font-size:13px;color:#667a7d}
+.owners{display:inline-flex;gap:6px;flex-wrap:wrap}
+.owners button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:600;color:#5b6d70}
+.owners button.on{background:var(--nacht);color:#fff;border-color:var(--nacht)}
+@media(max-width:900px){
+  .app{display:block}
+  .side{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;height:64px;flex-direction:row;padding:6px;z-index:30;border-top:1px solid #1f3d44}
+  .brand,.sidefoot{display:none}
+  .side nav{flex-direction:row;width:100%;gap:2px}
+  .side nav button{flex:1;flex-direction:column;gap:2px;padding:6px 2px;font-size:11px;justify-content:center;align-items:center;text-align:center;position:relative;min-width:0}
+  .side nav button .bdg{position:absolute;top:1px;right:6px;margin:0;font-size:10px;padding:0 6px}
+  .mlogo{display:block}
+  .bar{padding:10px 14px}
+  main{padding:18px 14px 90px}
+  .toast{bottom:84px}
+  .trow.thead{display:none}
+  .trow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+  .trow>:first-child{flex:1 1 100%}
+  .trow .hide-m{display:none}
+  .row{flex-wrap:wrap}.row .grow{flex:1 1 55%}.row .chip{white-space:normal}
+  .toolbar input{flex:1 1 100%}
+  .toolbar select{flex:1 1 40%}
+  .owners{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand">XHOCH<sup>3</sup><small>Leitstelle Interessenten</small></div>
+  <nav id="nav">
+    <button data-a="view" data-v="pipeline"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="10" rx="1.5"/><rect x="16" y="4" width="5" height="13" rx="1.5"/></svg><span>Pipeline</span></button>
+    <button data-a="view" data-v="ueberblick"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l3 3 5-6"/></svg><span>Aufgaben</span><em class="bdg" id="b-task"></em></button>
+    <button data-a="view" data-v="anfragen"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg><span>Anfragen</span><em class="bdg" id="b-req"></em></button>
+    <button data-a="view" data-v="dashboard"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Dashboard</span></button>
+  </nav>
+  <div class="sidefoot">Testdaten, Klick-Dummy v0.3.<br>Beratung und Verträge laufen im bestehenden Programm.</div>
+</aside>
+<div class="content">
+  <header class="bar"><div class="mlogo">XHOCH<sup>3</sup></div><span class="pill">Testdaten</span><span style="flex:1"></span><button class="btn gold" data-a="newform">+ Testanfrage</button></header>
+  <div class="testbar">ENTWURF · NUR TESTDATEN · Klick-Dummy · Alle Personen und Anfragen sind erfunden. Keine echte Anbindung, nichts wird gesendet oder gespeichert.</div>
+  <main id="main"></main>
+</div></div>
+<div id="layer"></div>
+
+<script>
+(function(){
+const BRANDS={
+  'XHoch3':'#0D2429','Lisa':'#C9A24B','vorsorge³':'#15707D','schutz³':'#4B6A9B',
+  'familie³':'#C77B58','finanzen³':'#6B8F71','gesundheit³':'#A05C7B','start³':'#7FD0DA'
+};
+const SOURCES=['Kontaktformular','Instagram (Meta)','Facebook (Meta)','LinkedIn','Empfehlung','Telefon'];
+const STATUS=['Neu','Kontaktversuch','Erreicht','Termin vereinbart','Übergeben','Abgeschlossen','Kein Interesse'];
+const STEPS=['Rückruf','Termin per Telefon','Termin per Teams','Nachfassen','Allgemeine Info schicken'];
+const OWNERS=['Lisa','Klaus','Nicht zugeteilt'];
+const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const p2=n=>String(n).padStart(2,'0');
+function day0(d){const x=new Date(d);x.setHours(0,0,0,0);return x.getTime();}
+function at(dayOff,h,m){const d=new Date();d.setHours(h,m||0,0,0);d.setDate(d.getDate()+dayOff);return d.getTime();}
+function ago(h){return Date.now()-h*3600e3;}
+function fmtDay(ts){
+  const diff=Math.round((day0(ts)-day0(Date.now()))/864e5);
+  const d=new Date(ts);
+  const w=diff===0?'heute':diff===1?'morgen':diff===-1?'gestern':WD[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'.';
+  return w;
+}
+function fmtDue(ts){const d=new Date(ts);return fmtDay(ts)+', '+p2(d.getHours())+':'+p2(d.getMinutes())+' Uhr';}
+function fmtFull(ts){const d=new Date(ts);return WD[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'. '+p2(d.getHours())+':'+p2(d.getMinutes());}
+function toLocalInput(ts){const d=new Date(ts);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'T'+p2(d.getHours())+':'+p2(d.getMinutes());}
+
+let S;
+function seed(){
+  let id=0;
+  const L=(name,brand,source,topic,owner,status,step,created,extra)=>{
+    id++;
+    const slug=name.split(' ')[0].toLowerCase();
+    const l={id:'t'+id,name:name+' (Test)',brand,source,topic,owner,status,step,created:ago(created),consent:true,
+      contact:'Telefon',phone:'0541 000 00'+p2(id),email:slug+'@example.invalid',log:[]};
+    l.log.push({t:l.created,x:'Anfrage eingegangen über '+source+'. Einwilligung zur Kontaktaufnahme liegt vor (Testdaten).'});
+    Object.assign(l,extra||{});
+    return l;
+  };
+  const leads=[
+    L('Anna Testfrau','Lisa','Instagram (Meta)','Möchte mehr über Geldthemen für Frauen wissen.','Lisa','Neu',{type:'Rückruf',due:at(0,16,0)},3),
+    L('Bernd Testmann','vorsorge³','Kontaktformular','Fragen zur Vorsorge für später.','Klaus','Neu',{type:'Rückruf',due:at(0,11,0)},20),
+    L('Clara Probe','XHoch3','LinkedIn','Anfrage für die Mitarbeitenden im Betrieb.','Klaus','Erreicht',{type:'Termin per Teams',due:at(1,10,0)},52),
+    L('Dirk Dummy','familie³','Facebook (Meta)','Wie kann ich meine Familie gut absichern?','Lisa','Neu',{type:'Rückruf',due:at(-1,15,0)},30),
+    L('Emma Beispiel','start³','Instagram (Meta)','Berufsstart: Was sollte ich zuerst klären?','Lisa','Kontaktversuch',{type:'Nachfassen',due:at(-2,9,30)},96),
+    L('Frank Fiktiv','schutz³','Kontaktformular','Schutz für Haus und Familie.','Klaus','Termin vereinbart',{type:'Termin per Teams',due:at(2,14,0)},72),
+    L('Gerda Platzhalter','finanzen³','Empfehlung','Überblick über die eigenen Finanzen.','Lisa','Termin vereinbart',{type:'Termin per Telefon',due:at(3,9,30)},120),
+    L('Hanna Muster','vorsorge³','Instagram (Meta)','Allgemeine Fragen zur Vorsorge.','Klaus','Abgeschlossen',null,200),
+    L('Ingo Testperson','XHoch3','Kontaktformular','Allgemeine Frage zu Leistungen für Betriebe.','Klaus','Übergeben',null,260),
+    L('Jana Demo','gesundheit³','Facebook (Meta)','Allgemeine Fragen zur Absicherung.','Lisa','Kein Interesse',null,150),
+    L('Kai Entwurf','Lisa','Kontaktformular','Würde gern einen Gesprächstermin ausmachen.','Lisa','Neu',{type:'Rückruf',due:at(0,17,30)},1),
+    L('Lea Probefall','vorsorge³','Instagram (Meta)','Wie fange ich mit der Vorsorge an?','Nicht zugeteilt','Neu',{type:'Rückruf',due:at(1,9,0)},5),
+    L('Max Mustertest','XHoch3','Kontaktformular','Frage zu Leistungen für Betriebe.','Klaus','Abgeschlossen',null,330),
+    L('Nora Attrappe','Lisa','Instagram (Meta)','Geldthemen für Frauen, Erstgespräch.','Lisa','Abgeschlossen',null,400),
+    L('Olaf Platzhalter','familie³','Facebook (Meta)','Allgemeine Frage zur Absicherung.','Lisa','Kein Interesse',null,450),
+    L('Paula Probe','vorsorge³','Instagram (Meta)','Erste Fragen zur Vorsorge.','Klaus','Übergeben',null,520),
+    L('Rudi Demo','schutz³','Kontaktformular','Schutz für die Familie.','Klaus','Kein Interesse',null,600),
+    L('Susi Testfall','start³','Instagram (Meta)','Berufsstart, Überblick.','Lisa','Abgeschlossen',null,640),
+    L('Tim Beispielfall','start³','Instagram (Meta)','Erste Schritte nach der Ausbildung.','Lisa','Kontaktversuch',{type:'Nachfassen',due:at(0,14,0)},44),
+    L('Uwe Testmann','XHoch3','LinkedIn','Anfrage für ein kleines Team.','Klaus','Erreicht',{type:'Termin per Telefon',due:at(1,11,0)},70)
+  ];
+  const by=(i)=>leads[i];
+  by(2).log.push({t:ago(40),x:'Rückruf durchgeführt. Interesse an einem Gespräch, Termin per Teams vorgeschlagen.'});
+  by(4).log.push({t:ago(80),x:'Rückruf nicht erreicht, Nachricht auf der Mailbox hinterlassen.'});
+  by(5).log.push({t:ago(48),x:'Termin per Teams vereinbart.'});
+  by(7).log.push({t:ago(150),x:'Gespräch geführt. Übergabe an das bestehende Programm von XHoch3 vorgemerkt (Testdaten).'});
+  by(8).log.push({t:ago(200),x:'Übergabe an das bestehende Programm von XHoch3 vorgemerkt (Testdaten).'});
+  by(9).log.push({t:ago(100),x:'Kein Interesse, Anfrage abgeschlossen.'});
+  return {leads,view:'pipeline',pf:{q:'',brand:'',owner:'',source:'',due:false},period:30,mode:'liste',f:{q:'',brand:'',owner:'',source:'',quick:'offen'},sort:{k:'schritt',d:1},open:null,seq:100};
+}
+function save(){}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>S);
+
+const isOpen=l=>l.status==='Neu'||l.status==='Kontaktversuch'||l.status==='Erreicht'||l.status==='Termin vereinbart';
+const overdue=l=>isOpen(l)&&l.step&&l.step.due<day0(Date.now());
+const today=l=>isOpen(l)&&l.step&&l.step.due>=day0(Date.now())&&l.step.due<day0(Date.now())+864e5;
+const brandDot=b=>'<span class="dot" style="background:'+(BRANDS[b]||'#999')+'"></span>';
+function statusChip(s){const c={'Neu':'gold','Kontaktversuch':'','Erreicht':'','Termin vereinbart':'green','Übergeben':'grey','Abgeschlossen':'green','Kein Interesse':'grey'}[s]||'';return '<span class="chip '+c+'">'+esc(s)+'</span>';}
+function dueChip(l){
+  if(!l.step||!isOpen(l))return '';
+  const c=overdue(l)?'red':today(l)?'gold':'';
+  return '<span class="chip '+c+'">'+esc(l.step.type)+': '+esc(fmtDue(l.step.due))+'</span>';
+}
+function rowHtml(l){
+  return '<div class="row" data-a="open" data-id="'+l.id+'">'+brandDot(l.brand)+
+    '<div class="grow"><div class="nm">'+esc(l.name)+'</div><div class="sub">'+esc(l.brand)+' · '+esc(l.source)+' · '+esc(l.owner)+'</div></div>'+dueChip(l)+'</div>';
+}
+function byDue(a,b){return (a.step?a.step.due:1e15)-(b.step?b.step.due:1e15);}
+
+/* ---------- Überblick ---------- */
+function upcoming(){const t0=day0(Date.now())+864e5;return S.leads.filter(l=>isOpen(l)&&l.step&&l.step.due>=t0&&l.step.due<t0+7*864e5).sort(byDue);}
+function renderOverview(){
+  const L=S.leads, open=L.filter(isOpen);
+  const neu=L.filter(l=>l.status==='Neu'), od=L.filter(overdue), td=L.filter(today), ub=L.filter(l=>l.status==='Übergeben');
+  const d=new Date();
+  const dateStr=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'][d.getDay()]+', '+d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear();
+  const cnt=(arr,key,vals)=>vals.map(v=>[v,arr.filter(l=>l[key]===v).length]);
+  const bars=(rows,color)=>{const m=Math.max(1,...rows.map(r=>r[1]));return rows.filter(r=>r[1]>0).map(r=>'<div class="bar"><span class="lbl">'+esc(r[0])+'</span><span class="track"><i style="width:'+Math.round(r[1]/m*100)+'%;background:'+(BRANDS[r[0]]||color)+'"></i></span><span class="n">'+r[1]+'</span></div>').join('')||'<div class="empty">Keine Daten</div>';};
+  const list=(arr,empty)=>arr.length?arr.map(rowHtml).join(''):'<div class="empty">'+empty+'</div>';
+  return '<div class="hello"><div><h1>Aufgaben</h1><p>'+dateStr+' · Was heute zu tun ist, was überfällig ist, was neu ist.</p></div></div>'+
+  '<div class="kpis">'+
+   '<button class="kpi gold" data-a="quick" data-q="neu"><b>'+neu.length+'</b><span>Neu, noch nicht bearbeitet</span></button>'+
+   '<button class="kpi red" data-a="quick" data-q="ueberfaellig"><b>'+od.length+'</b><span>Überfällig</span></button>'+
+   '<button class="kpi" data-a="quick" data-q="heute"><b>'+td.length+'</b><span>Heute zurückrufen oder Termin</span></button>'+
+   '<button class="kpi green" data-a="quick" data-q="uebergeben"><b>'+ub.length+'</b><span>An das bestehende Programm übergeben</span></button>'+
+  '</div><div class="grid2"><div>'+
+   '<div class="card"><h2>Überfällig <span class="count">'+od.length+'</span></h2>'+list(od.sort(byDue),'Nichts überfällig. Gut so.')+'</div>'+
+   '<div class="card"><h2>Heute fällig <span class="count">'+td.length+'</span></h2>'+list(td.sort(byDue),'Heute ist nichts mehr fällig.')+'</div>'+
+   '<div class="card"><h2>Nächste 7 Tage <span class="count">'+upcoming().length+'</span></h2>'+list(upcoming(),'Nichts geplant.')+'</div>'+
+   '<div class="card"><h2>Neu eingegangen <span class="count">'+neu.length+'</span></h2>'+list(neu.sort((a,b)=>b.created-a.created),'Keine neuen Anfragen.')+'</div>'+
+  '</div><div>'+
+   '<div class="card"><h2>Offen nach Marke</h2>'+bars(cnt(open,'brand',Object.keys(BRANDS)),'#15707D')+'</div>'+
+   '<div class="card"><h2>Offen nach Quelle</h2>'+bars(cnt(open,'source',SOURCES),'#15707D')+'</div>'+
+   '<div class="card"><h2>Offen nach Zuständigkeit</h2>'+bars(cnt(open,'owner',OWNERS),'#C9A24B')+'</div>'+
+   '<div class="hint">So sieht die Leitstelle aus, wenn echte Anfragen aus Kontaktformular und Meta ankommen. Hier sind es nur Testdaten.</div>'+
+  '</div></div>';
+}
+
+
+
+/* ---------- Pipeline ---------- */
+const PSTAGES=['Neu','Kontaktversuch','Erreicht','Termin vereinbart','Übergeben','Abgeschlossen'];
+const PHINT={'Neu':'Rückruf innerhalb von 24 Stunden','Kontaktversuch':'Noch nicht erreicht','Erreicht':'Person gesprochen','Termin vereinbart':'Gespräch ist fest','Übergeben':'Im bestehenden Programm, von Hand','Abgeschlossen':'Von Lisa oder Klaus gesetzt'};
+const NEXT={'Neu':'Kontaktversuch','Kontaktversuch':'Erreicht','Erreicht':'Termin vereinbart','Termin vereinbart':'Übergeben','Übergeben':'Abgeschlossen'};
+function defaultStep(st){return {'Neu':{type:'Rückruf',due:Date.now()+24*3600e3},'Kontaktversuch':{type:'Nachfassen',due:at(1,10,0)},'Erreicht':{type:'Termin per Telefon',due:at(2,10,0)},'Termin vereinbart':{type:'Termin per Teams',due:at(3,10,0)}}[st]||null;}
+function ageTxt(ts){const h=Math.round((Date.now()-ts)/3600e3);return h<48?'seit '+Math.max(1,h)+' Std.':'seit '+Math.round(h/24)+' Tagen';}
+function moveTo(l,st){
+  if(!l||l.status===st)return;
+  if(st==='Übergeben'){S.open=l.id;S.modal='hand';renderLayer();return;}
+  l.status=st;
+  if(st==='Abgeschlossen')addLog(l,'Als abgeschlossen markiert (von Hand, ohne Vertragsdaten).');
+  else addLog(l,'Status: '+st+'.');
+  if(!isOpen(l))l.step=null;else if(!l.step||st==='Neu')l.step=defaultStep(st);
+  toast(l.name.replace(' (Test)','')+': '+st);
+  render();
+}
+function pfiltered(){
+  const f=S.pf,q=f.q.trim().toLowerCase();
+  return S.leads.filter(l=>(!f.brand||l.brand===f.brand)&&(!f.owner||l.owner===f.owner)&&(!f.source||l.source===f.source)&&(!f.due||overdue(l)||today(l))&&(!q||(l.name+' '+l.topic).toLowerCase().includes(q)));
+}
+function pcard(l){
+  const nx=NEXT[l.status];
+  return '<div class="bcard'+(overdue(l)?' od':'')+'" draggable="true" data-a="open" data-id="'+l.id+'">'+
+   '<div class="nm">'+esc(l.name)+'</div><div class="tp">'+esc(l.topic)+'</div>'+
+   '<div class="meta"><span class="chip">'+brandDot(l.brand)+esc(l.brand)+'</span><span class="av'+(l.owner==='Nicht zugeteilt'?' none':'')+'" title="Zuständig: '+esc(l.owner)+'">'+(l.owner==='Nicht zugeteilt'?'?':esc(l.owner[0]))+'</span>'+dueChip(l)+'</div>'+
+   '<div class="cfoot"><span>'+esc(ageTxt(l.created))+'</span><span>'+
+   (isOpen(l)?'<button class="x" data-a="lost" data-id="'+l.id+'">Kein Interesse</button> ':'')+
+   (nx?'<button class="btn small" data-a="adv" data-id="'+l.id+'">'+esc(nx)+' ›</button>':'')+'</span></div></div>';
+}
+function pipeArea(){
+  const L=pfiltered();
+  const items=st=>L.filter(l=>l.status===st).sort((a,b)=>(overdue(b)-overdue(a))||byDue(a,b));
+  const strip='<div class="strip">'+PSTAGES.map(st=>{const it=items(st),od=it.filter(overdue).length;return '<button class="stg" data-a="jump" data-st="'+st+'"><b>'+it.length+'</b><span>'+esc(st)+'</span>'+(od?' <i>'+od+' überfällig</i>':'')+'</button>';}).join('')+'</div>';
+  const board='<div class="board">'+PSTAGES.map(st=>{
+    const it=items(st),od=it.filter(overdue).length,td=it.filter(today).length;
+    const cap=(st==='Abgeschlossen'||st==='Übergeben')?6:99;
+    return '<div class="col" data-drop="'+st+'"><h3><span>'+esc(st)+'</span><span class="chip">'+it.length+'</span></h3><div class="h2">'+esc(PHINT[st])+'</div><div class="flags">'+(od?'<span class="chip red">'+od+' überfällig</span>':'')+(td?'<span class="chip gold">'+td+' heute</span>':'')+'</div>'+
+      (it.length?it.slice(0,cap).map(pcard).join('')+(it.length>cap?'<div class="empty">und '+(it.length-cap)+' weitere, siehe Anfragen</div>':''):'<div class="empty">Leer</div>')+'</div>';
+  }).join('')+'</div>';
+  const lost=items('Kein Interesse');
+  const lane='<div class="col lane" data-drop="Kein Interesse"><h3><span>Kein Interesse<small>Abgeschlossen ohne Weiterführung. Karte hierher ziehen.</small></span><span class="chip">'+lost.length+'</span></h3>'+
+    (lost.length?lost.map(l=>'<div class="lr">'+brandDot(l.brand)+'<span style="flex:1;cursor:pointer" data-a="open" data-id="'+l.id+'">'+esc(l.name)+'</span><button class="btn small ghost" data-a="reopen" data-id="'+l.id+'">Zurück nach Neu</button></div>').join(''):'<div class="empty">Keine</div>')+'</div>';
+  return strip+board+lane;
+}
+function renderPipeline(){
+  const f=S.pf,all=S.leads,open=all.filter(isOpen).length,od=all.filter(overdue).length;
+  return '<div class="hello"><div><h1>Pipeline</h1><p>'+open+' offene Anfragen, '+od+' überfällig. Von der neuen Anfrage bis zur Übergabe (Testdaten).</p></div></div>'+
+  '<div class="toolbar"><input id="pfq" type="search" placeholder="Suchen nach Name oder Anliegen" value="'+esc(f.q)+'">'+
+   '<select id="pfb">'+opts(Object.keys(BRANDS),f.brand,'Alle Marken')+'</select>'+
+   '<span class="owners">'+['','Lisa','Klaus','Nicht zugeteilt'].map(o=>'<button data-a="owner" data-o="'+o+'" class="'+(f.owner===o?'on':'')+'">'+(o||'Alle')+'</button>').join('')+'</span>'+
+   '<select id="pfs">'+opts(SOURCES,f.source,'Alle Quellen')+'</select>'+
+   '<label class="chk2"><input type="checkbox" id="pfd"'+(f.due?' checked':'')+'>Nur fällige</label></div>'+
+  '<div id="pipeArea">'+pipeArea()+'</div>'+
+  '<p style="color:#7a8a8c;font-size:13px">Karte öffnen für Verlauf und nächsten Schritt. Mit „weiter“ rückt sie eine Stufe vor, am Laptop auch per Ziehen. Übergeben und Abschluss setzen Lisa oder Klaus von Hand, das bestehende Programm meldet nichts zurück.</p>';
+}
+
+/* ---------- Dashboard ---------- */
+const RANK={'Neu':0,'Kontaktversuch':1,'Erreicht':2,'Termin vereinbart':3,'Übergeben':4,'Abgeschlossen':5,'Kein Interesse':2};
+function pct(a,b){return b?Math.round(a/b*100)+' %':'0 %';}
+function renderDash(){
+  const P=S.period==null?30:S.period;
+  const cut=P?Date.now()-P*864e5:0;
+  const L=S.leads.filter(l=>l.created>=cut);
+  const n=L.length;
+  const ge=k=>L.filter(l=>RANK[l.status]>=k).length;
+  const c1=ge(1),c2=ge(2),c3=ge(3),c4=ge(4),c5=ge(5);
+  const verl=L.filter(l=>l.status==='Kein Interesse').length;
+  const open=S.leads.filter(isOpen).length, od=S.leads.filter(overdue).length;
+  const fun=[['Eingegangen',n,'Anfragen aus Formular und Meta'],['Bearbeitet',c1,'mindestens ein Kontaktversuch'],['Erreicht',c2,'Person gesprochen'],['Termin vereinbart',c3,'Interesse, Gespräch ist fest'],['Übergeben',c4,'an das bestehende Programm, von Hand'],['Abgeschlossen',c5,'von Lisa oder Klaus von Hand gesetzt']];
+  const cols=['#0D2429','#15707D','#4B9AA6','#7FD0DA','#C9A24B','#3E8B63'];
+  const funnel=fun.map((r,i)=>'<div class="frow"><div class="fl"><b>'+r[0]+'</b> <span>'+r[2]+'</span></div><div class="fbar"><span class="track"><i style="width:'+(n?(r[1]/n*100).toFixed(1):0)+'%;background:'+cols[i]+'"></i></span><span class="fn"><b>'+r[1]+'</b> '+pct(r[1],n)+'</span></div></div>').join('');
+  const tbl=(keys,key)=>{
+    const rows=keys.map(k=>{const A=L.filter(l=>l[key]===k);return {k,n:A.length,i:A.filter(l=>RANK[l.status]>=3).length,a:A.filter(l=>l.status==='Abgeschlossen').length};}).filter(r=>r.n>0).sort((a,b)=>b.n-a.n);
+    if(!rows.length)return '<div class="empty">Keine Daten im Zeitraum.</div>';
+    return '<table class="tbl"><tr><th>'+(key==='brand'?'Marke':'Quelle')+'</th><th>Gesamt</th><th>Interesse</th><th>Abschluss</th><th>Quote</th></tr>'+rows.map(r=>'<tr><td>'+(key==='brand'?brandDot(r.k)+' ':'')+esc(r.k)+'</td><td>'+r.n+'</td><td>'+r.i+' <span style="color:#7a8a8c;font-size:12px">'+pct(r.i,r.n)+'</span></td><td>'+r.a+'</td><td><b>'+pct(r.a,r.n)+'</b></td></tr>').join('')+'</table>';
+  };
+  const days=[];for(let i=13;i>=0;i--){const t0=day0(Date.now())-i*864e5;days.push({t:t0,c:S.leads.filter(l=>l.created>=t0&&l.created<t0+864e5).length});}
+  const mx=Math.max(1,...days.map(d=>d.c));
+  const chart='<div style="display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:6px">'+days.map(d=>'<div style="flex:1;text-align:center"><div title="'+d.c+' Anfragen" style="height:'+Math.round(d.c/mx*80)+'px;min-height:'+(d.c?4:1)+'px;background:'+(d.c?'var(--petrol)':'var(--line)')+';border-radius:6px 6px 0 0"></div><div style="font-size:10px;color:#7a8a8c;margin-top:4px">'+new Date(d.t).getDate()+'.</div></div>').join('')+'</div>';
+  const seg=[[7,'7 Tage'],[30,'30 Tage'],[0,'Alles']].map(x=>'<button data-a="period" data-p="'+x[0]+'" class="'+(P===x[0]?'on':'')+'">'+x[1]+'</button>').join('');
+  return '<div class="hello"><div><h1>Dashboard</h1><p>Wie viele Anfragen kommen rein, wie viele haben Interesse, wie viele sind abgeschlossen. Berechnet aus den Testanfragen.</p></div><div class="seg">'+seg+'</div></div>'+
+  '<div class="kpis">'+
+   '<button class="kpi" data-a="quick" data-q=""><b>'+n+'</b><span>Anfragen im Zeitraum</span></button>'+
+   '<button class="kpi gold"><b>'+pct(c3,n)+'</b><span>Interesse ('+c3+' von '+n+')</span></button>'+
+   '<button class="kpi green" data-a="quick" data-q="abgeschlossen"><b>'+c5+'</b><span>Abgeschlossen, Quote '+pct(c5,n)+'</span></button>'+
+   '<button class="kpi red" data-a="quick" data-q="ueberfaellig"><b>'+od+'</b><span>Überfällig von '+open+' offenen</span></button>'+
+  '</div><div class="grid2"><div>'+
+   '<div class="card"><h2>Trichter</h2>'+funnel+'<p style="font-size:13px;color:#7a8a8c;margin:6px 0 0">Kein Interesse: '+verl+' Anfragen. Das bestehende Programm hat keine Schnittstelle, deshalb setzt ein Mensch „Abgeschlossen“ per Klick. Es gibt keine Vertragsdaten, nur dieses Ja.</p></div>'+
+   '<div class="card"><h2>Nach Marke</h2>'+tbl(Object.keys(BRANDS),'brand')+'</div>'+
+   '<div class="card"><h2>Nach Quelle</h2>'+tbl(SOURCES,'source')+'</div>'+
+  '</div><div>'+
+   '<div class="card"><h2>Eingänge, letzte 14 Tage</h2>'+chart+'</div>'+
+   '<div class="card"><h2>Jetzt zu tun</h2><button class="btn" style="margin:4px 8px 8px 0" data-a="view" data-v="ueberblick">Heute ansehen</button><button class="btn ghost" data-a="view" data-v="anfragen">Alle Anfragen</button></div>'+
+   '<div class="hint">Alle Zahlen sind aus erfundenen Testanfragen berechnet. Lege oben eine Testanfrage an, dann ändert sich das Dashboard.</div>'+
+  '</div></div>';
+}
+
+/* ---------- Anfragen ---------- */
+const TABS=[['offen','Offen'],['neu','Neu'],['ueberfaellig','Überfällig'],['heute','Heute fällig'],['uebergeben','Übergeben'],['abgeschlossen','Abgeschlossen'],['kein','Kein Interesse'],['','Alle']];
+function inTab(l,t){
+  return t===''||(t==='offen'&&isOpen(l))||(t==='neu'&&l.status==='Neu')||(t==='ueberfaellig'&&overdue(l))||(t==='heute'&&today(l))||(t==='uebergeben'&&l.status==='Übergeben')||(t==='abgeschlossen'&&l.status==='Abgeschlossen')||(t==='kein'&&l.status==='Kein Interesse');
+}
+function filtered(){
+  const f=S.f,q=f.q.trim().toLowerCase(),so=S.sort||{k:'schritt',d:1};
+  const key={name:l=>l.name.toLowerCase(),marke:l=>l.brand,stufe:l=>STATUS.indexOf(l.status),schritt:l=>l.step&&isOpen(l)?l.step.due:9e15,zustaendig:l=>l.owner,eingang:l=>-l.created}[so.k];
+  return S.leads.filter(l=>{
+    if(f.brand&&l.brand!==f.brand)return false;
+    if(f.owner&&l.owner!==f.owner)return false;
+    if(f.source&&l.source!==f.source)return false;
+    if(!inTab(l,f.quick))return false;
+    if(q&&!(l.name+' '+l.topic+' '+l.brand).toLowerCase().includes(q))return false;
+    return true;
+  }).sort((a,b)=>{const x=key(a),y=key(b);return (x<y?-1:x>y?1:0)*so.d;});
+}
+function opts(arr,sel,all){return (all?'<option value="">'+all+'</option>':'')+arr.map(v=>'<option'+(v===sel?' selected':'')+'>'+esc(v)+'</option>').join('');}
+function renderRequests(){
+  const f=S.f;
+  return '<div class="hello"><div><h1>Anfragen</h1><p>Alle Interessenten in einer Liste. Oben Ansicht wählen, Spaltenköpfe sortieren.</p></div></div>'+
+  '<div class="tabs">'+TABS.map(t=>{const n=S.leads.filter(l=>inTab(l,t[0])).length;return '<button data-a="tab" data-q="'+t[0]+'" class="'+(f.quick===t[0]?'on':'')+'">'+t[1]+'<span class="tn'+(t[0]==='ueberfaellig'&&n?' red':'')+'">'+n+'</span></button>';}).join('')+'</div>'+
+  '<div class="toolbar"><input id="fq" type="search" placeholder="Suchen nach Name oder Anliegen" value="'+esc(f.q)+'">'+
+   '<select id="fb">'+opts(Object.keys(BRANDS),f.brand,'Alle Marken')+'</select>'+
+   '<select id="fo">'+opts(OWNERS,f.owner,'Alle Zuständigen')+'</select>'+
+   '<select id="fs">'+opts(SOURCES,f.source,'Alle Quellen')+'</select></div>'+
+  '<div id="leadArea">'+leadArea()+'</div>';
+}
+function leadArea(){
+  const L=filtered(),so=S.sort||{k:'schritt',d:1};
+  if(!L.length)return '<div class="card"><div class="empty">Keine Anfragen in dieser Ansicht.</div></div>';
+  const th=(k,t,c)=>'<span class="'+(c||'')+'"><button data-a="sort" data-k="'+k+'">'+t+(so.k===k?(so.d>0?' ↑':' ↓'):'')+'</button></span>';
+  return '<div class="table"><div class="trow thead">'+th('name','Name und Anliegen')+th('marke','Marke')+th('stufe','Stufe')+th('schritt','Nächster Schritt')+th('zustaendig','Zuständig')+th('eingang','Eingang')+'</div>'+
+    L.map(l=>'<div class="trow" data-a="open" data-id="'+l.id+'">'+
+     '<div class="who"><span class="ph" style="background:'+(BRANDS[l.brand]||'#999')+'">'+esc(l.name[0])+'</span><span class="t"><b>'+esc(l.name)+'</b><span>'+esc(l.topic)+'</span></span></div>'+
+     '<div class="hide-m">'+brandDot(l.brand)+' '+esc(l.brand)+'</div>'+
+     '<div>'+statusChip(l.status)+'</div>'+
+     '<div>'+(dueChip(l)||'<span class="mut">kein Schritt offen</span>')+'</div>'+
+     '<div class="hide-m"><span class="av'+(l.owner==='Nicht zugeteilt'?' none':'')+'">'+(l.owner==='Nicht zugeteilt'?'?':esc(l.owner[0]))+'</span> <span class="mut">'+esc(l.owner)+'</span></div>'+
+     '<div class="hide-m mut">'+esc(ageTxt(l.created))+'</div></div>').join('')+'</div>';
+}
+
+function renderConnect(){return '';}
+
+/* ---------- Drawer / Modals ---------- */
+function stepper(l){
+  const idx=PSTAGES.indexOf(l.status);
+  return '<div class="stepper">'+PSTAGES.map((st,i)=>'<button class="stp'+(i===idx?' on':(idx>=0&&i<idx?' done':''))+'" data-a="stage" data-st="'+st+'">'+esc(st)+'</button>').join('')+'</div>'+(l.status==='Kein Interesse'?'<div class="hint warn" style="margin-top:8px">Kein Interesse. Wieder aufnehmen: oben eine Stufe wählen.</div>':'');
+}
+function drawer(l){
+  const h=(l.step&&isOpen(l))?l.step:{type:'Rückruf',due:at(1,10,0)};
+  return '<div class="veil" data-a="closeveil"><div class="panel" data-stop="1">'+
+   '<button class="close" data-a="close" aria-label="Schließen">✕</button>'+
+   '<span class="chip">'+brandDot(l.brand)+esc(l.brand)+'</span> '+statusChip(l.status)+
+   '<h2 style="margin-top:10px">'+esc(l.name)+'</h2>'+
+   '<p style="margin:6px 0 0;color:#5b6d70">'+esc(l.topic)+'</p><p style="margin:2px 0 0;font-size:12px;color:#8a6a1c">Freitext: keine Gesundheitsangaben</p>'+
+   stepper(l)+
+   '<div class="sec"><h3>Eckdaten</h3><div class="f"><div class="two">'+
+     '<label>Zuständig<select data-chg="owner">'+opts(OWNERS,l.owner)+'</select></label>'+
+     '<label>Status<select data-chg="status">'+opts(STATUS,l.status)+'</select></label></div>'+
+     '<div style="font-size:14px;line-height:1.7">Quelle: <b>'+esc(l.source)+'</b> · Eingegangen: <b>'+esc(fmtFull(l.created))+'</b><br>'+
+     'Kontaktweg: <b>'+esc(l.contact)+'</b> · '+esc(l.phone)+' · '+esc(l.email)+'<br>'+
+     'Einwilligung zur Kontaktaufnahme: <b>'+(l.consent?'liegt vor (Testdaten)':'fehlt')+'</b></div></div></div>'+
+   (isOpen(l)?
+   '<div class="sec"><h3>Nächster Schritt</h3>'+(l.step?'<p style="margin:0 0 10px">'+dueChip(l)+'</p>':'<p style="margin:0 0 10px">Noch kein Schritt geplant.</p>')+
+     '<div class="f"><div class="two"><label>Neuer Schritt<select id="ns-type">'+opts(STEPS,h.type)+'</select></label>'+
+     '<label>Frist<input id="ns-due" type="datetime-local" value="'+toLocalInput(l.step?Math.max(h.due,Date.now()+864e5):at(1,10,0))+'"></label></div>'+
+     '<label>Notiz zum erledigten Schritt (optional)<input id="ns-note" placeholder="z.B. Nicht erreicht, Mailbox besprochen"></label>'+
+     '<div><button class="btn small" data-a="stepdone">Schritt erledigt, neuen Schritt speichern</button></div></div></div>':'')+
+   '<div class="sec"><h3>Verlauf</h3><div class="log">'+l.log.slice().sort((a,b)=>b.t-a.t).map(e=>'<div>'+esc(e.x)+'<small>'+esc(fmtFull(e.t))+'</small></div>').join('')+'</div>'+
+     '<div class="f" style="margin-top:6px"><label>Notiz hinzufügen<input id="note" placeholder="Nur Kontaktverlauf, keine Gesundheits- oder Vertragsdaten"></label><div><button class="btn small ghost" data-a="addnote">Notiz speichern</button></div></div></div>'+
+   (l.status==='Übergeben'?'<div class="sec" style="background:var(--eis)"><h3>Abschluss</h3><p style="margin:0 0 10px;font-size:14px">Diese Anfrage wurde an das bestehende Programm von XHoch3 übergeben. Wenn es dort zum Abschluss kam, setze es hier mit einem Klick. Das Programm meldet nichts zurück, ein Mensch setzt es. Bitte keine Vertragsdaten eintragen.</p><button class="btn gold" data-a="closedeal">Als abgeschlossen markieren</button></div>':(l.status==='Abgeschlossen'?'<div class="hint" style="margin-top:14px">Abgeschlossen (von Hand gesetzt). Die Anfrage fließt ins Dashboard ein. Vertragsdaten gehören nur ins bestehende Programm.</div>':
+    (l.status==='Kein Interesse'?'':'<div class="sec" style="background:var(--eis)"><h3>Übergabe</h3><p style="margin:0 0 10px;font-size:14px">Will die Person ein Beratungsgespräch oder einen Vertrag, geht es im bestehenden Programm von XHoch3 weiter, ohne Schnittstelle, also von Hand. Die Leitstelle berät nicht und erstellt keine Verträge.</p><button class="btn gold" data-a="handoff">Weiter im bestehenden Programm von XHoch3</button></div>')))+
+   '</div></div>';
+}
+function handoffModal(l){
+  return '<div class="veil center" data-a="closeveil2"><div class="modal" data-stop="1">'+
+   '<button class="close" data-a="closehand">✕</button>'+
+   '<h2>Übergabe vormerken</h2>'+
+   '<p>Hier endet die Leitstelle. Beratung, Angebot und Vertrag laufen im bestehenden Programm von XHoch3. Das Programm hat keine Schnittstelle, die Übergabe ist ein Schritt von Hand.</p>'+
+   '<div class="sec"><h3>Übergabeblatt zum Eintragen</h3><div style="font-size:14px;line-height:1.7">Name: <b>'+esc(l.name)+'</b><br>Telefon: '+esc(l.phone)+' · E-Mail: '+esc(l.email)+'<br>Marke: '+esc(l.brand)+' · Quelle: '+esc(l.source)+'<br>Anliegen in eigenen Worten: „'+esc(l.topic)+'“<br>Einwilligung: ja<br><span style="color:#7a8a8c">Nicht dabei: Gesundheitsdaten, Vertragsdaten.</span></div></div>'+
+   '<div class="f" style="margin-top:12px"><label class="chk"><input type="checkbox" id="h1"> Die Einwilligung zur Weitergabe liegt vor.</label>'+
+   '<label class="chk"><input type="checkbox" id="h2"> '+(l.owner==='Nicht zugeteilt'?'Lisa oder Klaus':esc(l.owner))+' führt das Gespräch weiter.</label></div>'+
+   '<div class="hint warn" style="margin-top:12px">Dummy: Es wird nichts übertragen und nichts geöffnet. Später kopierst du das Übergabeblatt und trägst es im bestehenden Programm von Hand ein.</div>'+
+   '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" data-a="copysheet">Übergabeblatt kopieren</button><button class="btn gold" data-a="dohand">Als übergeben vormerken</button><button class="btn ghost" data-a="closehand">Abbrechen</button></div></div></div>';
+}
+function newModal(){
+  return '<div class="veil center" data-a="closeveil2"><div class="modal" data-stop="1">'+
+   '<button class="close" data-a="closehand">✕</button>'+
+   '<h2>Testanfrage anlegen</h2>'+
+   '<p>So würde eine Anfrage aus dem Kontaktformular oder von Meta ankommen. Bitte nur erfundene Daten eintragen.</p>'+
+   '<form id="nf" class="f">'+
+    '<label>Name<input id="n-name" value="Test Person" required></label>'+
+    '<div class="two"><label>Marke<select id="n-brand">'+opts(Object.keys(BRANDS),'vorsorge³')+'</select></label>'+
+    '<label>Quelle<select id="n-source">'+opts(SOURCES,'Kontaktformular')+'</select></label></div>'+
+    '<div class="two"><label>Telefon<input id="n-phone" value="0541 000 0000"></label><label>E-Mail<input id="n-email" value="test@example.invalid"></label></div>'+
+    '<label>Anliegen in eigenen Worten<textarea id="n-topic" rows="2">Ich möchte mehr zum Thema Vorsorge wissen.</textarea></label>'+
+    '<div class="hint warn"><b>Keine Gesundheitsangaben</b> und keine Angaben zu Einkommen oder bestehenden Verträgen in das Freitextfeld schreiben.</div>'+
+    '<label>Kontaktweg<select id="n-contact">'+opts(['Telefon','Teams','E-Mail'],'Telefon')+'</select></label>'+
+    '<label class="chk"><input type="checkbox" id="n-consent" checked> Ich willige ein, dass XHoch3 mich zu meiner Anfrage kontaktiert. (Beispieltext, den Wortlaut prüft die Vorprüfung Recht.)</label>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn gold" type="submit">Anfrage absenden</button><button type="button" class="btn ghost" data-a="closehand">Abbrechen</button></div>'+
+   '</form></div></div>';
+}
+
+/* ---------- Rendering ---------- */
+function render(){
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));
+  const bd=document.querySelector('.board'),sl=bd?bd.scrollLeft:0;
+  $('#main').innerHTML=S.view==='pipeline'?renderPipeline():S.view==='dashboard'?renderDash():S.view==='anfragen'?renderRequests():renderOverview();
+  const nb=document.querySelector('.board');if(nb&&sl)nb.scrollLeft=sl;
+  const od=S.leads.filter(overdue).length,tdn=S.leads.filter(today).length,nw=S.leads.filter(l=>l.status==='Neu').length;
+  const bt=$('#b-task'),br=$('#b-req');
+  if(bt){bt.textContent=(od+tdn)||'';bt.classList.toggle('red',od>0);}
+  if(br)br.textContent=nw||'';
+  renderLayer();
+}
+function renderLayer(){
+  const l=S.open&&S.leads.find(x=>x.id===S.open);
+  let html='';
+  if(l)html+=drawer(l);
+  if(S.modal==='new')html+=newModal();
+  if(S.modal==='hand'&&l)html+=handoffModal(l);
+  const keep=$('#layer').querySelector('.panel');
+  const sc=keep?keep.scrollTop:0;
+  $('#layer').innerHTML=html;
+  const np=$('#layer').querySelector('.panel');if(np)np.scrollTop=sc;
+}
+function toast(t){
+  const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),3200);
+}
+function setView(v){S.view=v;S.open=null;S.modal=null;if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);render();window.scrollTo(0,0);}
+function lead(id){return S.leads.find(l=>l.id===id);}
+function addLog(l,x){l.log.push({t:Date.now(),x});}
+
+/* ---------- Events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-a]');
+  if(!t)return;
+  const a=t.dataset.a;
+  if(a==='closeveil'||a==='closeveil2'){if(e.target.closest('[data-stop]'))return;
+    if(a==='closeveil'){S.open=null;S.modal=null;}else S.modal=null;renderLayer();return;}
+  if(e.target.closest('[data-stop]')&&(a==='open'))return;
+  if(a==='view'){setView(t.dataset.v);}
+  else if(a==='adv'){const l=lead(t.dataset.id);moveTo(l,NEXT[l.status]);}
+  else if(a==='lost'){moveTo(lead(t.dataset.id),'Kein Interesse');}
+  else if(a==='reopen'){moveTo(lead(t.dataset.id),'Neu');}
+  else if(a==='jump'){const c=document.querySelector('.board [data-drop="'+t.dataset.st+'"]');if(c)c.scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});}
+  else if(a==='tab'){S.f.quick=t.dataset.q;render();}
+  else if(a==='sort'){const k=t.dataset.k;S.sort=S.sort&&S.sort.k===k?{k,d:-S.sort.d}:{k,d:1};$('#leadArea').innerHTML=leadArea();}
+  else if(a==='stage'){moveTo(lead(S.open),t.dataset.st);}
+  else if(a==='owner'){S.pf.owner=t.dataset.o;render();}
+  else if(a==='period'){S.period=+t.dataset.p;render();}
+  else if(a==='closedeal'){const l=lead(S.open);l.status='Abgeschlossen';l.step=null;addLog(l,'Als abgeschlossen markiert (von Hand, ohne Vertragsdaten).');toast('Als abgeschlossen markiert.');render();}
+  else if(a==='mode'){S.mode=t.dataset.m;render();}
+  else if(a==='quick'){S.f.quick=t.dataset.q;S.view='anfragen';history.replaceState(null,'','#anfragen');render();window.scrollTo(0,0);}
+  else if(a==='open'){S.open=t.dataset.id;renderLayer();}
+  else if(a==='close'){S.open=null;S.modal=null;renderLayer();}
+  else if(a==='newform'){S.modal='new';renderLayer();}
+  else if(a==='closehand'){S.modal=null;renderLayer();}
+  else if(a==='handoff'){S.modal='hand';renderLayer();}
+  else if(a==='copysheet'){
+    const l=lead(S.open);
+    const txt='Name: '+l.name+'\nTelefon: '+l.phone+'\nE-Mail: '+l.email+'\nMarke: '+l.brand+'\nQuelle: '+l.source+'\nAnliegen: '+l.topic+'\nEinwilligung: '+(l.consent?'ja':'nein');
+    try{navigator.clipboard.writeText(txt).then(()=>toast('Übergabeblatt kopiert (Testdaten).'),()=>toast('Kopieren hier nicht möglich.'));}catch(_){toast('Kopieren hier nicht möglich.');}
+  }
+  else if(a==='dohand'){
+    const l=lead(S.open);
+    if(!$('#h1').checked||!$('#h2').checked){toast('Bitte beide Punkte bestätigen.');return;}
+    l.status='Übergeben';l.step=null;
+    addLog(l,'Übergabe an das bestehende Programm von XHoch3 vorgemerkt (Dummy, nichts übertragen).');
+    S.modal=null;toast('Übergabe vorgemerkt. Im Dummy wird nichts übertragen.');render();
+  }
+  else if(a==='stepdone'){
+    const l=lead(S.open);const type=$('#ns-type').value,due=new Date($('#ns-due').value).getTime();
+    if(!due){toast('Bitte eine Frist wählen.');return;}
+    const note=$('#ns-note').value.trim();
+    if(l.step)addLog(l,'Erledigt: '+l.step.type+(note?'. '+note:'.'));
+    else if(note)addLog(l,note);
+    l.step={type,due};
+    if(l.status==='Neu')l.status='Kontaktversuch';
+    addLog(l,'Nächster Schritt: '+type+', '+fmtDue(due)+'.');
+    toast('Schritt gespeichert.');render();
+  }
+  else if(a==='addnote'){
+    const l=lead(S.open);const v=$('#note').value.trim();
+    if(!v){toast('Bitte eine Notiz eintragen.');return;}
+    addLog(l,v);toast('Notiz gespeichert.');render();
+  }
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='pfb'||t.id==='pfo'||t.id==='pfs'||t.id==='pfd'){S.pf.brand=$('#pfb').value;S.pf.source=$('#pfs').value;S.pf.due=$('#pfd').checked;$('#pipeArea').innerHTML=pipeArea();}
+  if(t.id==='fb'||t.id==='fo'||t.id==='fs'){S.f.brand=$('#fb').value;S.f.owner=$('#fo').value;S.f.source=$('#fs').value;$('#leadArea').innerHTML=leadArea();}
+  if(t.dataset&&t.dataset.chg&&S.open){
+    const l=lead(S.open);
+    if(t.dataset.chg==='owner'){l.owner=t.value;addLog(l,'Zuständigkeit: '+t.value+'.');render();}
+    if(t.dataset.chg==='status'){
+      if(t.value==='Übergeben'){S.modal='hand';renderLayer();return;}
+      l.status=t.value;addLog(l,'Status: '+t.value+'.');
+      if(!isOpen(l))l.step=null;
+      render();
+    }
+  }
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='pfq'){S.pf.q=e.target.value;$('#pipeArea').innerHTML=pipeArea();}
+  if(e.target.id==='fq'){S.f.q=e.target.value;$('#leadArea').innerHTML=leadArea();}
+});
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='nf')return;
+  e.preventDefault();
+  const brand=$('#n-brand').value;
+  const owner=(brand==='XHoch3'||brand==='vorsorge³')?'Klaus':(brand==='Lisa'||brand==='finanzen³'||brand==='start³'||brand==='familie³')?'Lisa':'Nicht zugeteilt';
+  const nm=$('#n-name').value.trim()||'Test Person';
+  S.seq++;
+  const l={id:'n'+S.seq,name:nm.replace(/\s*\(Test\)\s*$/,'')+' (Test)',brand,source:$('#n-source').value,topic:$('#n-topic').value.trim()||'Keine Angabe.',
+    owner,status:'Neu',step:{type:'Rückruf',due:Date.now()+24*3600e3},created:Date.now(),consent:$('#n-consent').checked,
+    contact:$('#n-contact').value,phone:$('#n-phone').value.trim()||'0541 000 0000',email:$('#n-email').value.trim()||'test@example.invalid',log:[]};
+  addLog(l,'Anfrage eingegangen über '+l.source+'.'+(l.consent?' Einwilligung zur Kontaktaufnahme liegt vor (Testdaten).':' Einwilligung fehlt, bitte vor dem Kontakt klären.'));
+  addLog(l,'Regel angewendet: Zuständigkeit '+owner+' (Beispielregel nach Marke). Frist für den ersten Rückruf: 24 Stunden.');
+  S.leads.unshift(l);S.modal=null;S.open=l.id;
+  toast('Testanfrage angelegt. Rückruf fällig in 24 Stunden.');
+  render();
+});
+let dragId=null;
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.bcard');if(c){dragId=c.dataset.id;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId);}catch(_){}}});
+document.addEventListener('dragover',e=>{const c=e.target.closest&&e.target.closest('.col');if(c&&dragId){e.preventDefault();c.classList.add('over');}});
+document.addEventListener('dragleave',e=>{const c=e.target.closest&&e.target.closest('.col');if(c)c.classList.remove('over');});
+document.addEventListener('drop',e=>{
+  const c=e.target.closest&&e.target.closest('.col');if(!c||!dragId)return;e.preventDefault();
+  const st=c.dataset.drop,l=lead(dragId);dragId=null;
+  moveTo(l,st);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(S.open||S.modal)){if(S.modal)S.modal=null;else S.open=null;renderLayer();}});
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(['pipeline','dashboard','ueberblick','anfragen'].includes(v)&&v!==S.view){S.view=v;S.open=null;S.modal=null;render();}});
+
+function start(d){
+  S=(d&&d.leads)?d:seed();
+  S.modal=null;S.mode='liste';if(!S.pf)S.pf={q:'',brand:'',owner:'',source:'',due:false};
+  const v=location.hash.slice(1);
+  if(['pipeline','dashboard','ueberblick','anfragen'].includes(v))S.view=v;
+  window.__reset=()=>{S=seed();render();};
+  render();
+}
+if(hot&&hot.ready)hot.ready(start);else start(null);
+window.__resetDemo=()=>{S=seed();render();};
+})();
+</script>
+</body>
+</html>

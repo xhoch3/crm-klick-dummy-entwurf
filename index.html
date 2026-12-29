@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=Newsreader:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --nacht:#0D2429; --text:#243437; --petrol:#15707D; --tuerkis:#7FD0DA; --eis:#E6F2F3;
@@ -218,6 +218,81 @@ html,body{overflow-x:hidden}
   .toolbar select{flex:1 1 40%}
   .owners{flex:1 1 100%}
 }
+
+/* ===== v0.4: ruhiger, klarer, elegantere Schrift ===== */
+:root{--r:14px;--line:#E7E5DF;--creme:#F8F7F4;--sand:#F1EFEA;--text:#2b3b3e}
+body{background:var(--creme);font-size:14.5px;color:var(--text)}
+h1,h2,h3,.disp{font-family:Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0;font-weight:600;color:var(--nacht)}
+.hello h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:36px;letter-spacing:-.01em;line-height:1.1}
+.hello p{color:#6b7a7d;margin-top:6px}
+.card h2{font-size:14px;font-weight:600;margin-bottom:10px}
+.card h2 .count{background:transparent;border:1px solid var(--line);color:#5b6d70;font-weight:500;border-radius:6px}
+.card,.table,.sec,.kpi,.stg{border-radius:var(--r);box-shadow:none}
+.card{padding:18px 20px}
+.kpi{border:1px solid var(--line);border-left:1px solid var(--line);padding:16px 18px}
+.kpi:hover,.bcard:hover{box-shadow:0 2px 10px rgba(13,36,41,.06)}
+.kpi b,.stg b{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:36px;letter-spacing:-.01em}
+.stg b{font-size:26px}
+.kpi span{color:#6b7a7d}
+.kpi.red b{color:var(--rot)}
+.testbar{background:#EFEDE7;color:#5b6d70;font-weight:500;font-size:12px;padding:5px 12px;border-bottom:1px solid var(--line)}
+.btn{border-radius:8px;font-weight:500;padding:9px 16px}
+.btn.gold{background:var(--nacht);color:#fff}
+.btn.ghost{border-width:1px;border-color:#b9c3c4;color:var(--nacht)}
+.btn.small{padding:5px 11px;font-size:13px}
+.chip{border-radius:6px;font-weight:500;background:transparent;border:1px solid var(--line);color:#3d4f52;padding:2px 8px}
+.chip.red{background:#FBF2F0;color:var(--rot);border-color:#EBCDC7}
+.chip.gold{background:transparent;color:#7a5d17;border-color:#E6D8B2}
+.chip.green{background:transparent;color:#2f6f4d;border-color:#CBE2D5}
+.chip.grey{color:#7b7a73}
+.dot{width:8px;height:8px;opacity:.9}
+.av,.who .ph{background:#ECEAE4 !important;color:#3d4f52 !important;font-weight:600}
+.av.none{background:#F3F1EC !important}
+.toolbar input,.toolbar select,.f input,.f select,.f textarea{border-radius:10px;border:1px solid #D9D7D0}
+.seg{border-radius:10px;background:#EFEDE7}.seg button{border-radius:8px;font-weight:500}
+.owners button,.chk2{border-width:1px;border-radius:8px;font-weight:500}
+.owners button.on{background:var(--nacht)}
+.tabs button{font-weight:500}.tabs button.on{font-weight:600}
+.tabs .tn,.tabs .tn.red{border-radius:6px;background:transparent;border:1px solid var(--line);font-weight:500}
+.tabs .tn.red{color:var(--rot);border-color:#EBCDC7}
+.thead{background:#F5F3EF;font-weight:500;letter-spacing:.04em;font-size:11.5px;color:#7b7a73}
+.thead button{font-weight:500}
+.trow{padding:12px 20px}
+.who .t b{font-weight:600}
+.col{background:#F3F1EC;border-radius:var(--r)}
+.col h3{font-size:13px;font-weight:600;text-transform:none;letter-spacing:0}
+.col .h2{font-size:12px;color:#7b7a73}
+.bcard{border-radius:12px;border:1px solid #E4E2DB}
+.bcard.od{border-left:1px solid #E4E2DB;box-shadow:inset 3px 0 0 var(--rot)}
+.cfoot .x{color:#7b7a73}
+.strip .stg{background:#fff}
+.side{background:#10272c}
+.side nav button{font-weight:500;border-radius:10px}
+.side nav button.on{background:rgba(255,255,255,.12);color:#fff}
+.side nav button:hover{background:rgba(255,255,255,.07)}
+.bdg{background:rgba(255,255,255,.16);color:#fff;font-weight:600}
+.bdg.red{background:var(--rot)}
+.brand{font-size:19px}.brand small{color:#9bbec3;font-weight:400}
+.pill{background:transparent;border:1px solid var(--line);color:#6b7a7d;font-weight:500;border-radius:6px}
+.bar{background:var(--creme)}
+.panel,.modal{background:var(--creme)}
+.modal{border-radius:var(--r)}
+.panel h2,.modal h2{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:26px;text-transform:none;letter-spacing:-.005em}
+.sec h3{color:#6b7a7d;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.close{border-radius:8px}
+.stepper{gap:0}
+.stp{border-radius:0;border:1px solid var(--line);margin-left:-1px;background:#fff;font-weight:500;padding:7px 11px}
+.stp:first-child{border-radius:8px 0 0 8px;margin-left:0}.stp:last-child{border-radius:0 8px 8px 0}
+.stp.done{background:#F1F5F5;color:var(--petrol)}.stp.on{background:var(--nacht);border-color:var(--nacht);color:#fff}
+.hint{border-radius:10px;background:#F1F5F5;color:#3d5a5f}.hint.warn{background:#FAF6EA;color:#6b5516}
+.bar .track,.track{background:#EEECE6}
+.bar .track i{background:#46646a !important}
+.tbl th{background:#F5F3EF;font-weight:500;color:#7b7a73}
+.log div:before{background:var(--nacht)}.log{border-left-color:#D9D7D0}
+.toast{border-radius:8px;font-weight:500}
+.tag{border-radius:4px;font-weight:600}
+.flow .node{border-radius:12px;border-width:1px}
+.row:hover,.trow:hover{background:#F8F7F4}
 </style>
 </head>
 <body>
@@ -230,7 +305,7 @@ html,body{overflow-x:hidden}
     <button data-a="view" data-v="anfragen"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg><span>Anfragen</span><em class="bdg" id="b-req"></em></button>
     <button data-a="view" data-v="dashboard"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Dashboard</span></button>
   </nav>
-  <div class="sidefoot">Testdaten, Klick-Dummy v0.3.<br>Beratung und Verträge laufen im bestehenden Programm.</div>
+  <div class="sidefoot">Testdaten, Klick-Dummy v0.4.<br>Beratung und Verträge laufen im bestehenden Programm.</div>
 </aside>
 <div class="content">
   <header class="bar"><div class="mlogo">XHOCH<sup>3</sup></div><span class="pill">Testdaten</span><span style="flex:1"></span><button class="btn gold" data-a="newform">+ Testanfrage</button></header>
@@ -429,7 +504,7 @@ function renderDash(){
   const verl=L.filter(l=>l.status==='Kein Interesse').length;
   const open=S.leads.filter(isOpen).length, od=S.leads.filter(overdue).length;
   const fun=[['Eingegangen',n,'Anfragen aus Formular und Meta'],['Bearbeitet',c1,'mindestens ein Kontaktversuch'],['Erreicht',c2,'Person gesprochen'],['Termin vereinbart',c3,'Interesse, Gespräch ist fest'],['Übergeben',c4,'an das bestehende Programm, von Hand'],['Abgeschlossen',c5,'von Lisa oder Klaus von Hand gesetzt']];
-  const cols=['#0D2429','#15707D','#4B9AA6','#7FD0DA','#C9A24B','#3E8B63'];
+  const cols=['#0D2429','#274349','#46646a','#6c8a90','#94aeb2','#15707D'];
   const funnel=fun.map((r,i)=>'<div class="frow"><div class="fl"><b>'+r[0]+'</b> <span>'+r[2]+'</span></div><div class="fbar"><span class="track"><i style="width:'+(n?(r[1]/n*100).toFixed(1):0)+'%;background:'+cols[i]+'"></i></span><span class="fn"><b>'+r[1]+'</b> '+pct(r[1],n)+'</span></div></div>').join('');
   const tbl=(keys,key)=>{
     const rows=keys.map(k=>{const A=L.filter(l=>l[key]===k);return {k,n:A.length,i:A.filter(l=>RANK[l.status]>=3).length,a:A.filter(l=>l.status==='Abgeschlossen').length};}).filter(r=>r.n>0).sort((a,b)=>b.n-a.n);
