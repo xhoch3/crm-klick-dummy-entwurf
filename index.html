@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<title>XHoch3 Leitstelle Interessenten (Klick-Dummy)</title>
+<meta charset="utf-8">
+<title>XHoch3 Kundenverwaltung (Klick-Dummy)</title>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -293,25 +294,55 @@ h1,h2,h3,.disp{font-family:Inter,system-ui,sans-serif;text-transform:none;letter
 .tag{border-radius:4px;font-weight:600}
 .flow .node{border-radius:12px;border-width:1px}
 .row:hover,.trow:hover{background:#F8F7F4}
+
+/* v0.5: Menü mit Gruppen, Kunden, Verträge */
+.side{overflow-y:auto}
+.nsec{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6f9298;padding:16px 12px 6px;font-weight:600}
+.side nav button.sub{padding:8px 12px 8px 44px;font-weight:500;font-size:14px;color:#b9d0d3}
+.side nav button.sub.on{background:rgba(127,208,218,.16);color:#fff}
+.side nav button.grp.on{background:rgba(255,255,255,.08);color:#fff}
+.chev{margin-left:auto;width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(-45deg);transition:transform .15s;flex:none}
+.chev.o{transform:rotate(45deg)}
+.side nav button.grp{gap:10px;padding-right:18px}
+.tg{font-style:normal;font-size:9.5px;background:rgba(201,162,75,.25);color:#e8cf8f;border-radius:5px;padding:1px 5px;margin-left:0;font-weight:600;white-space:nowrap}
+.tabbar{display:none}
+.tw{overflow-x:auto}
+.rowlink{cursor:pointer}.rowlink:hover td,.rowlink:hover{background:#F7F5F0}
+.docrow{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.dsec{font-size:15px;font-weight:600;margin:28px 0 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chk2{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.board.b3{grid-template-columns:repeat(3,minmax(250px,1fr))}
+.card ul{margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.65}
+@media(max-width:900px){
+  .side{display:none;position:fixed;top:0;left:0;right:0;bottom:64px;width:auto;height:auto;flex-direction:column;padding:18px 14px;z-index:40;border-top:0}
+  body.menuopen .side{display:flex}
+  .brand,.sidefoot{display:block}
+  .side nav{flex-direction:column;width:auto;gap:2px}
+  .side nav button{flex:none;flex-direction:row;gap:12px;padding:12px;font-size:16px;justify-content:flex-start;align-items:center;text-align:left}
+  .side nav button.sub{padding:10px 12px 10px 44px;font-size:15px}
+  .side nav button .bdg{position:static;margin-left:auto;font-size:12px;padding:1px 8px}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;height:64px;background:var(--nacht);z-index:50;padding:6px;gap:2px;border-top:1px solid #1f3d44}
+  .tabbar button{flex:1;background:none;border:0;color:#cfe3e5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;border-radius:10px;min-width:0}
+  .tabbar button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tabbar button.on{background:var(--petrol);color:#fff}
+  .hm{display:none}
+  .board.b3{grid-template-columns:none}
+}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="side">
   <div class="brand">XHOCH<sup>3</sup><small>Leitstelle Interessenten</small></div>
-  <nav id="nav">
-    <button data-a="view" data-v="pipeline"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="10" rx="1.5"/><rect x="16" y="4" width="5" height="13" rx="1.5"/></svg><span>Pipeline</span></button>
-    <button data-a="view" data-v="ueberblick"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l3 3 5-6"/></svg><span>Aufgaben</span><em class="bdg" id="b-task"></em></button>
-    <button data-a="view" data-v="anfragen"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg><span>Anfragen</span><em class="bdg" id="b-req"></em></button>
-    <button data-a="view" data-v="dashboard"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Dashboard</span></button>
-  </nav>
-  <div class="sidefoot">Testdaten, Klick-Dummy v0.4.<br>Beratung und Verträge laufen im bestehenden Programm.</div>
+  <nav id="nav"></nav>
+  <div class="sidefoot">Testdaten, Klick-Dummy v0.5.<br>Der Vertragsbereich ist nur vorbereitet.</div>
 </aside>
 <div class="content">
   <header class="bar"><div class="mlogo">XHOCH<sup>3</sup></div><span class="pill">Testdaten</span><span style="flex:1"></span><button class="btn gold" data-a="newform">+ Testanfrage</button></header>
   <div class="testbar">ENTWURF · NUR TESTDATEN · Klick-Dummy · Alle Personen und Anfragen sind erfunden. Keine echte Anbindung, nichts wird gesendet oder gespeichert.</div>
   <main id="main"></main>
 </div></div>
+<nav id="tabbar" class="tabbar"></nav>
 <div id="layer"></div>
 
 <script>
@@ -382,7 +413,7 @@ function seed(){
   by(7).log.push({t:ago(150),x:'Gespräch geführt. Übergabe an das bestehende Programm von XHoch3 vorgemerkt (Testdaten).'});
   by(8).log.push({t:ago(200),x:'Übergabe an das bestehende Programm von XHoch3 vorgemerkt (Testdaten).'});
   by(9).log.push({t:ago(100),x:'Kein Interesse, Anfrage abgeschlossen.'});
-  return {leads,view:'pipeline',pf:{q:'',brand:'',owner:'',source:'',due:false},period:30,mode:'liste',f:{q:'',brand:'',owner:'',source:'',quick:'offen'},sort:{k:'schritt',d:1},open:null,seq:100};
+  const crm=seedCrm(leads);return {cust:crm.cust,contracts:crm.contracts,nav:{},menu:false,leads,view:'dashboard',pf:{q:'',brand:'',owner:'',source:'',due:false},period:30,mode:'liste',f:{q:'',brand:'',owner:'',source:'',quick:'offen'},sort:{k:'schritt',d:1},open:null,seq:100};
 }
 function save(){}
 const hot=window.claude&&window.claude.hot;
@@ -575,7 +606,6 @@ function leadArea(){
 }
 
 function renderConnect(){return '';}
-
 /* ---------- Drawer / Modals ---------- */
 function stepper(l){
   const idx=PSTAGES.indexOf(l.status);
@@ -605,7 +635,7 @@ function drawer(l){
      '<div class="f" style="margin-top:6px"><label>Notiz hinzufügen<input id="note" placeholder="Nur Kontaktverlauf, keine Gesundheits- oder Vertragsdaten"></label><div><button class="btn small ghost" data-a="addnote">Notiz speichern</button></div></div></div>'+
    (l.status==='Übergeben'?'<div class="sec" style="background:var(--eis)"><h3>Abschluss</h3><p style="margin:0 0 10px;font-size:14px">Diese Anfrage wurde an das bestehende Programm von XHoch3 übergeben. Wenn es dort zum Abschluss kam, setze es hier mit einem Klick. Das Programm meldet nichts zurück, ein Mensch setzt es. Bitte keine Vertragsdaten eintragen.</p><button class="btn gold" data-a="closedeal">Als abgeschlossen markieren</button></div>':(l.status==='Abgeschlossen'?'<div class="hint" style="margin-top:14px">Abgeschlossen (von Hand gesetzt). Die Anfrage fließt ins Dashboard ein. Vertragsdaten gehören nur ins bestehende Programm.</div>':
     (l.status==='Kein Interesse'?'':'<div class="sec" style="background:var(--eis)"><h3>Übergabe</h3><p style="margin:0 0 10px;font-size:14px">Will die Person ein Beratungsgespräch oder einen Vertrag, geht es im bestehenden Programm von XHoch3 weiter, ohne Schnittstelle, also von Hand. Die Leitstelle berät nicht und erstellt keine Verträge.</p><button class="btn gold" data-a="handoff">Weiter im bestehenden Programm von XHoch3</button></div>')))+
-   '</div></div>';
+   (l.status==='Abgeschlossen'?custBlock(l):'')+'</div></div>';
 }
 function handoffModal(l){
   return '<div class="veil center" data-a="closeveil2"><div class="modal" data-stop="1">'+
@@ -636,11 +666,203 @@ function newModal(){
    '</form></div></div>';
 }
 
+/* ---------- v0.5: Menü, Kunden, Verträge, Marketing, Verwaltung ---------- */
+const VSTAT=['Entwurf','Zur Prüfung','Eingereicht','Aktiv','Gekündigt'];
+const SPARTEN=['Altersvorsorge','Absicherung der Familie','Absicherung für den Betrieb','Hausrat und Haftpflicht'];
+const GESELL=['Beispielgesellschaft A (Test)','Beispielgesellschaft B (Test)','Beispielgesellschaft C (Test)'];
+const TARIFE=['Testtarif Basis','Testtarif Komfort'];
+const CHECKS=[['beratung','Beratungsprotokoll liegt vor'],['einw','Einwilligung liegt vor'],['antrag','Antrag unterschrieben']];
+const IC={dash:'M5 20V10M12 20V4M19 20v-7',pipe:'M3 4h5v16H3zM9.5 4h5v10h-5zM16 4h5v13h-5z',task:'M4 4h16v16H4zM8 12.5l3 3 5-6',list:'M5 7h14M5 12h14M5 17h9',cust:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-4 4-6 8-6s8 2 8 6',ctr:'M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6',mkt:'M4 14l12-8v12L4 14zM16 10h4M7 16l1 4',adm:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2 1-1 3-2-.5-1.5 1.5.5 2-3 1-1-2h-2l-1 2-3-1 .5-2L6 15.5 4 16l-1-3 2-1v-2L3 11l1-3 2 .5L7.5 7 7 5l3-1 1 2h2l1-2 3 1-.5 2L18 8.5 20 8l1 3-2 1z',link:'M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0V7zM12 16v5',menu:'M4 7h16M4 12h16M4 17h16'};
+const NAV=[
+ {id:'dashboard',t:'Dashboard',ic:IC.dash},
+ {sec:'Verkauf'},
+ {id:'pipeline',t:'Pipeline',ic:IC.pipe},
+ {id:'ueberblick',t:'Aufgaben',ic:IC.task,b:'b-task'},
+ {id:'anfragen',t:'Anfragen',ic:IC.list,b:'b-req'},
+ {sec:'Bestand'},
+ {g:'kunden',t:'Kunden',ic:IC.cust,items:[['kunden-alle','Alle Kunden'],['kunden-privat','Privatkunden'],['kunden-firmen','Firmenkunden'],['kunden-pflege','Kontaktpflege']]},
+ {g:'vertraege',t:'Verträge',ic:IC.ctr,tag:'Vorbereitung',items:[['vertraege','Übersicht'],['vertraege-antraege','Anträge'],['vertraege-fristen','Fristen'],['vertraege-dokumente','Dokumente']]},
+ {sec:'Marketing'},
+ {g:'marketing',t:'Auswertung',ic:IC.mkt,items:[['marketing-marken','Marken'],['marketing-quellen','Quellen']]},
+ {sec:'Verwaltung'},
+ {g:'verwaltung',t:'Verwaltung',ic:IC.adm,items:[['team','Team und Rechte'],['einstellungen','Einstellungen']]},
+];
+const VIEWS=['dashboard','pipeline','ueberblick','anfragen','kunden-alle','kunden-privat','kunden-firmen','kunden-pflege','vertraege','vertraege-antraege','vertraege-fristen','vertraege-dokumente','marketing-marken','marketing-quellen','team','einstellungen'];
+function fd(t){const d=new Date(t);return p2(d.getDate())+'.'+p2(d.getMonth()+1)+'.'+d.getFullYear();}
+function svg(d){return '<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>';}
+function inGroup(n){return n.items&&n.items.some(i=>i[0]===S.view);}
+function renderNav(){
+  if(!S.nav)S.nav={};
+  let h='';
+  NAV.forEach(n=>{
+    if(n.sec){h+='<div class="nsec">'+n.sec+'</div>';return;}
+    if(n.g){
+      const op=S.nav[n.g]!==false;
+      h+='<button class="grp'+(inGroup(n)&&!op?' on':'')+'" data-a="grp" data-g="'+n.g+'" aria-expanded="'+op+'">'+svg(n.ic)+'<span>'+n.t+'</span>'+(n.tag?'<em class="tg">'+n.tag+'</em>':'')+'<i class="chev'+(op?' o':'')+'"></i></button>';
+      if(op)h+=n.items.map(i=>'<button class="sub" data-a="view" data-v="'+i[0]+'"><span>'+i[1]+'</span></button>').join('');
+      return;
+    }
+    h+='<button data-a="view" data-v="'+n.id+'">'+svg(n.ic)+'<span>'+n.t+'</span>'+(n.b?'<em class="bdg" id="'+n.b+'"></em>':'')+'</button>';
+  });
+  $('#nav').innerHTML=h;
+  const tb=[['dashboard','Dashboard',IC.dash,v=>v==='dashboard'],['pipeline','Pipeline',IC.pipe,v=>['pipeline','ueberblick','anfragen'].includes(v)],['kunden-alle','Kunden',IC.cust,v=>v.startsWith('kunden')],['vertraege','Verträge',IC.ctr,v=>v.startsWith('vertraege')]];
+  $('#tabbar').innerHTML=tb.map(x=>'<button data-a="view" data-v="'+x[0]+'" class="'+(x[3](S.view)&&!S.menu?'on':'')+'">'+svg(x[2])+'<span>'+x[1]+'</span></button>').join('')+'<button data-a="menu" class="'+(S.menu?'on':'')+'">'+svg(IC.menu)+'<span>Menü</span></button>';
+  document.body.classList.toggle('menuopen',!!S.menu);
+}
+/* Testdaten Kunden und Verträge */
+function seedCrm(leads){
+  const cust=[],contracts=[];let kn=0;
+  const K=(o)=>{kn++;const c=Object.assign({id:'K-'+(100+kn),typ:'Privat',ort:'Musterstadt',phone:'0541 000 0'+(100+kn*7),log:[]},o);c.email=c.email||('kunde'+kn+'@example.invalid');cust.push(c);return c;};
+  const won=leads.filter(l=>l.status==='Abgeschlossen');
+  won.forEach((l,i)=>{const c=K({name:l.name,brand:l.brand,owner:l.owner==='Nicht zugeteilt'?'Lisa':l.owner,quelle:l.source,seit:at(-6-i*3,10,0),pflege:at(80-i*20,9,0),leadId:l.id,typ:/GmbH|OHG/.test(l.name)?'Firma':'Privat'});c.log.push({t:c.seit,x:'Aus der Anfrage übernommen (Testdaten).'});});
+  const extra=[['Berta Beispiel (Test)','Privat','vorsorge³','Klaus','Empfehlung',-120,-30],['Carsten Demo (Test)','Privat','Lisa','Lisa','Instagram (Meta)',-95,5],['Probe und Söhne GmbH (Test)','Firma','XHoch3','Klaus','Kontaktformular',-75,-4],['Testbäckerei Muster OHG (Test)','Firma','XHoch3','Klaus','Telefon',-60,12],['Doris Platzhalter (Test)','Privat','finanzen³','Lisa','Facebook (Meta)',-50,40],['Erik Fiktiv (Test)','Privat','familie³','Lisa','Empfehlung',-33,-9]];
+  extra.forEach(e=>{const c=K({name:e[0],typ:e[1],brand:e[2],owner:e[3],quelle:e[4],seit:at(e[5],10,0),pflege:at(e[6],9,0)});c.log.push({t:c.seit,x:'Kunde angelegt (Testdaten).'});});
+  let vn=1000;
+  const V=(c,sp,st,beg,pr,ch,fr)=>{vn++;const v={id:'V-'+vn,cust:c.id,sparte:sp,ges:GESELL[vn%3],tarif:TARIFE[vn%2],status:st,beginn:beg,haupt:'01.'+p2(((vn*5)%12)+1)+'.',frist:fr||90,praemie:pr,checks:{beratung:ch>0,einw:ch>1,antrag:ch>2},log:[{t:Date.now()-vn*36e5*20,x:'Vertragsentwurf angelegt (Testdaten).'}]};contracts.push(v);return v;};
+  const c=cust;
+  V(c[0],SPARTEN[0],'Aktiv',at(-40,0,0),'48,00',3);
+  V(c[0],SPARTEN[3],'Aktiv',at(-40,0,0),'12,50',3);
+  V(c[1]||c[0],SPARTEN[1],'Eingereicht',at(10,0,0),'36,00',3);
+  V(c[2]||c[0],SPARTEN[2],'Zur Prüfung',at(25,0,0),'120,00',2);
+  V(c[3]||c[0],SPARTEN[0],'Entwurf',at(40,0,0),'60,00',0);
+  V(c[4],SPARTEN[0],'Aktiv',at(-100,0,0),'55,00',3);
+  V(c[5],SPARTEN[2],'Aktiv',at(-70,0,0),'210,00',3);
+  V(c[5],SPARTEN[3],'Zur Prüfung',at(20,0,0),'18,90',1);
+  V(c[6],SPARTEN[2],'Entwurf',at(30,0,0),'145,00',1);
+  V(c[7],SPARTEN[1],'Aktiv',at(-55,0,0),'29,00',3);
+  V(c[8],SPARTEN[0],'Gekündigt',at(-200,0,0),'40,00',3);
+  V(c[9],SPARTEN[1],'Eingereicht',at(14,0,0),'33,00',3);
+  return {cust,contracts};
+}
+function cust(id){return S.cust.find(c=>c.id===id);}
+function ctr(id){return S.contracts.find(c=>c.id===id);}
+function custOfLead(l){return S.cust.find(c=>c.leadId===l.id);}
+function ph(t,sub,right){return '<div class="hello"><div><h1>'+t+'</h1><p>'+sub+'</p></div>'+(right||'')+'</div>';}
+function prepBanner(){return '<div class="hint warn" style="margin-bottom:16px"><b>Vorbereiteter Bereich, nur Testdaten.</b> Es werden keine Verträge erstellt und nichts wird an eine Gesellschaft übermittelt. Echte Verträge brauchen vorher Erlaubnis, Beratungsdokumentation und Datenschutzprüfung.</div>';}
+function tw(h){return '<div class="tw">'+h+'</div>';}
+function vChip(s){return '<span class="chip '+({'Aktiv':'green','Eingereicht':'gold','Zur Prüfung':'gold','Entwurf':'','Gekündigt':'grey'}[s]||'')+'">'+s+'</span>';}
+function pflegeChip(c){const d=Math.round((day0(c.pflege)-day0(Date.now()))/864e5);return d<0?'<span class="chip red">überfällig seit '+(-d)+' Tagen</span>':d<=14?'<span class="chip gold">in '+d+' Tagen</span>':'<span class="chip">'+fd(c.pflege)+'</span>';}
+function nContr(c,st){return S.contracts.filter(v=>v.cust===c.id&&(!st||v.status===st)).length;}
+function renderCustomers(kind){
+  let L=S.cust.slice();
+  const title={'kunden-alle':'Alle Kunden','kunden-privat':'Privatkunden','kunden-firmen':'Firmenkunden','kunden-pflege':'Kontaktpflege'}[kind];
+  if(kind==='kunden-privat')L=L.filter(c=>c.typ==='Privat');
+  if(kind==='kunden-firmen')L=L.filter(c=>c.typ==='Firma');
+  if(kind==='kunden-pflege')L=L.sort((a,b)=>a.pflege-b.pflege);
+  const q=(S.cq||'').toLowerCase();if(q)L=L.filter(c=>(c.name+' '+c.brand+' '+c.ort).toLowerCase().includes(q));
+  const sub=kind==='kunden-pflege'?'Wann sollte sich jemand wieder melden? Frist ist ein Vorschlag, nach 90 Tagen.':'Erfundene Testkunden. Echte Kundendaten kommen erst nach Datenschutzprüfung und Vertrag zur Auftragsverarbeitung.';
+  const rows=L.map(c=>'<tr class="rowlink" data-a="opencust" data-id="'+c.id+'"><td><b>'+esc(c.name)+'</b><div class="mut">'+c.typ+' · '+esc(c.ort)+'</div></td><td class="hm">'+brandDot(c.brand)+' '+esc(c.brand)+'</td><td class="hm">'+esc(c.owner)+'</td><td>'+nContr(c,'Aktiv')+' aktiv / '+nContr(c)+'</td><td>'+pflegeChip(c)+'</td></tr>').join('');
+  return ph(title,sub,'<button class="btn gold" data-a="newcust">+ Kunde</button>')+
+   '<div class="card"><div class="f" style="margin-bottom:10px"><label style="max-width:320px"><input id="cq" placeholder="Suchen nach Name, Marke, Ort" value="'+esc(S.cq||'')+'"></label></div>'+
+   tw('<table class="tbl"><tr><th>Name</th><th class="hm">Marke</th><th class="hm">Zuständig</th><th>Verträge</th><th>Kontaktpflege</th></tr>'+(rows||'<tr><td colspan="5" class="empty">Keine Treffer.</td></tr>')+'</table>')+'</div>';
+}
+function renderContracts(){
+  const n=s=>S.contracts.filter(v=>v.status===s).length;
+  const soon=S.contracts.filter(v=>v.status==='Aktiv'&&daysTo(v)<=120).length;
+  const rows=S.contracts.map(v=>'<tr class="rowlink" data-a="openctr" data-id="'+v.id+'"><td><b>'+v.id+'</b><div class="mut">'+esc(v.sparte)+'</div></td><td>'+esc(cust(v.cust).name)+'</td><td class="hm">'+esc(v.ges)+'<div class="mut">'+v.tarif+'</div></td><td>'+vChip(v.status)+'</td><td class="hm">'+v.praemie+' €/Monat</td></tr>').join('');
+  return ph('Verträge','Übersicht über alle Testverträge.','')+prepBanner()+
+   '<div class="kpis"><div class="kpi"><b>'+n('Entwurf')+'</b><span>Entwürfe</span></div><div class="kpi"><b>'+n('Zur Prüfung')+'</b><span>Zur Prüfung</span></div><div class="kpi"><b>'+n('Eingereicht')+'</b><span>Eingereicht (nur Dummy)</span></div><div class="kpi"><b>'+n('Aktiv')+'</b><span>Aktiv, davon '+soon+' mit Frist in 120 Tagen</span></div></div>'+
+   '<div class="card"><h2>Alle Verträge <span class="count">'+S.contracts.length+'</span></h2>'+tw('<table class="tbl"><tr><th>Vertrag</th><th>Kunde</th><th class="hm">Gesellschaft</th><th>Stand</th><th class="hm">Beitrag</th></tr>'+rows+'</table>')+'</div>';
+}
+function daysTo(v){const d=new Date();let t=new Date(d.getFullYear(),parseInt(v.haupt.slice(3,5))-1,1);if(t<d)t=new Date(d.getFullYear()+1,t.getMonth(),1);return Math.round((t-d)/864e5)-v.frist;}
+function renderApps(){
+  const cols=['Entwurf','Zur Prüfung','Eingereicht'];
+  return ph('Anträge','Vom Entwurf bis zur Einreichung. Eingereicht heißt hier nur: so würde es markiert.','')+prepBanner()+
+   '<div class="board b3">'+cols.map(s=>{const L=S.contracts.filter(v=>v.status===s);return '<div class="col"><h3>'+s+' <span>'+L.length+'</span></h3>'+(L.map(v=>{const k=Object.values(v.checks).filter(Boolean).length;return '<div class="bcard" data-a="openctr" data-id="'+v.id+'"><div class="nm">'+esc(cust(v.cust).name)+'</div><div class="tp">'+esc(v.sparte)+'</div><div class="meta"><span class="chip">'+v.id+'</span><span class="chip '+(k===3?'green':'gold')+'">Prüfpunkte '+k+' von 3</span></div></div>';}).join('')||'<div class="empty">Leer</div>')+'</div>';}).join('')+'</div>';
+}
+function renderDeadlines(){
+  const L=S.contracts.filter(v=>v.status==='Aktiv'||v.status==='Eingereicht').map(v=>({v,d:daysTo(v)})).sort((a,b)=>a.d-b.d);
+  return ph('Fristen','Hauptfälligkeit und Kündigungsfrist. Die Daten sind erfunden und nicht aus einem echten Vertrag.','')+prepBanner()+
+   '<div class="card">'+tw('<table class="tbl"><tr><th>Vertrag</th><th>Kunde</th><th>Hauptfälligkeit</th><th>Kündigung bis</th></tr>'+L.map(x=>'<tr class="rowlink" data-a="openctr" data-id="'+x.v.id+'"><td><b>'+x.v.id+'</b><div class="mut">'+esc(x.v.sparte)+'</div></td><td>'+esc(cust(x.v.cust).name)+'</td><td>'+x.v.haupt+'</td><td>'+(x.d<0?'<span class="chip red">Frist vorbei</span>':x.d<=60?'<span class="chip gold">in '+x.d+' Tagen</span>':'<span class="chip">in '+x.d+' Tagen</span>')+'</td></tr>').join('')+'</table>')+'</div>';
+}
+function renderDocs(){
+  const T=[['Beratungsprotokoll','Dokumentiert das Gespräch. Pflicht vor jedem Antrag.'],['Einwilligung zur Kontaktaufnahme','Zustimmung der Person, Wortlaut prüft die Vorprüfung Recht.'],['Antragsvorlage','Leerer Antrag zum Ausfüllen, ohne Gesellschaft.'],['Maklervollmacht','Vollmacht der Kundin oder des Kunden.'],['Kündigungsschreiben','Muster für eine Kündigung zur Hauptfälligkeit.']];
+  const cnt=k=>S.contracts.filter(v=>v.checks[k]).length;
+  return ph('Dokumente','Vorlagen und Prüfpunkte. Alles hier sind Platzhalter, keine geprüften Texte.','')+prepBanner()+
+   '<div class="grid2"><div class="card"><h2>Vorlagen <span class="count">Muster</span></h2>'+T.map(t=>'<div class="docrow"><div><b>'+t[0]+'</b><div class="mut">'+t[1]+'</div></div><span class="chip grey">Muster, nicht freigegeben</span></div>').join('')+'</div>'+
+   '<div class="card"><h2>Prüfpunkte in den Testverträgen</h2>'+CHECKS.map(c=>'<div class="docrow"><div><b>'+c[1]+'</b></div><span class="chip">'+cnt(c[0])+' von '+S.contracts.length+'</span></div>').join('')+'<p class="mut" style="margin-top:10px">Ein Vertrag lässt sich nur auf „Eingereicht“ setzen, wenn alle drei Punkte erfüllt sind.</p></div></div>';
+}
+function renderBrands(){
+  const rows=Object.keys(BRANDS).map(b=>{const L=S.leads.filter(l=>l.brand===b),C=S.cust.filter(c=>c.brand===b),V=S.contracts.filter(v=>C.some(c=>c.id===v.cust));return '<tr><td>'+brandDot(b)+' '+esc(b)+'</td><td>'+L.length+'</td><td>'+L.filter(l=>RANK[l.status]>=3).length+'</td><td>'+C.length+'</td><td>'+V.filter(v=>v.status==='Aktiv').length+'</td></tr>';}).join('');
+  return ph('Marken','Anfragen, Kunden und Verträge je Marke.','')+'<div class="card">'+tw('<table class="tbl"><tr><th>Marke</th><th>Anfragen</th><th>Interesse</th><th>Kunden</th><th>Aktive Verträge</th></tr>'+rows+'</table>')+'</div>';
+}
+function renderSources(){
+  const rows=SOURCES.map(s=>{const L=S.leads.filter(l=>l.source===s);return '<tr><td>'+esc(s)+'</td><td>'+L.length+'</td><td>'+L.filter(l=>RANK[l.status]>=3).length+'</td><td>'+S.cust.filter(c=>c.quelle===s).length+'</td></tr>';}).join('');
+  return ph('Quellen','Woher kommen Anfragen und Kunden?','')+'<div class="card">'+tw('<table class="tbl"><tr><th>Quelle</th><th>Anfragen</th><th>Interesse</th><th>Kunden</th></tr>'+rows+'</table>')+'</div><div class="hint">Kosten je Quelle gibt es hier noch nicht. Sie kämen später aus den Werbekonten, das ist nicht gebaut.</div>';
+}
+function renderTeam(){
+  const R=[['Dashboard und Auswertung','Alles','Alles','Lesen'],['Anfragen und Pipeline','Alles','Alles','Eigene'],['Kunden','Alles','Alles','Eigene'],['Verträge (Vorbereitung)','Alles','Alles','Kein Zugriff'],['Dokumente und Vorlagen','Alles','Alles','Lesen'],['Team und Einstellungen','Alles','Alles','Kein Zugriff']];
+  return ph('Team und Rechte','Wer darf was? Ein Vorschlag, noch nichts entschieden.','')+
+   '<div class="card"><h2>Rechte nach Person</h2>'+tw('<table class="tbl"><tr><th>Bereich</th><th>Lisa</th><th>Klaus</th><th>Mitarbeit (optional)</th></tr>'+R.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>').join('')+'</table>')+'</div>'+
+   '<div class="hint">Im echten System bräuchte es Anmeldung, Rollen und ein Protokoll, wer was angesehen oder geändert hat. Im Dummy gibt es keine Anmeldung.</div>';
+}
+function renderSettings(){
+  return ph('Einstellungen','Was später einstellbar sein sollte. Hier nur zum Ansehen.','')+
+   '<div class="grid2"><div class="card"><h2>Pipeline</h2><p class="mut">Stufen: '+STATUS.join(', ')+'.</p><p class="mut">Erster Rückruf innerhalb von 24 Stunden (Vorschlag).</p></div>'+
+   '<div class="card"><h2>Zuständigkeit</h2><p class="mut">Nach Marke: XHoch3 und vorsorge³ an Klaus, Lisa, finanzen³, start³ und familie³ an Lisa (Beispielregel).</p></div>'+
+   '<div class="card"><h2>Kontaktpflege</h2><p class="mut">Erinnerung 90 Tage nach dem letzten Kontakt (Vorschlag).</p></div>'+
+   '<div class="card"><h2>Daten und Löschfristen</h2><p class="mut">Speicherort und Löschfristen sind noch festzulegen. Das klärt die Datenschutzplanung.</p></div></div>';
+}
+function renderDashExtra(){
+  const act=S.contracts.filter(v=>v.status==='Aktiv').length,wip=S.contracts.filter(v=>v.status==='Entwurf'||v.status==='Zur Prüfung').length,pf=S.cust.filter(c=>c.pflege<Date.now()).length;
+  return '<h2 class="dsec">Kunden und Verträge <span class="chip grey">in Vorbereitung, Testdaten</span></h2><div class="kpis"><button class="kpi" data-a="view" data-v="kunden-alle"><b>'+S.cust.length+'</b><span>Kunden</span></button><button class="kpi" data-a="view" data-v="vertraege"><b>'+act+'</b><span>Aktive Verträge</span></button><button class="kpi" data-a="view" data-v="vertraege-antraege"><b>'+wip+'</b><span>Anträge in Arbeit</span></button><button class="kpi '+(pf?'red':'')+'" data-a="view" data-v="kunden-pflege"><b>'+pf+'</b><span>Kontaktpflege überfällig</span></button></div>';
+}
+function viewHtml(){
+  const v=S.view;
+  if(v==='pipeline')return renderPipeline();
+  if(v==='dashboard')return renderDash()+renderDashExtra();
+  if(v==='ueberblick')return renderOverview();
+  if(v==='anfragen')return renderRequests();
+  if(v.startsWith('kunden'))return renderCustomers(v);
+  if(v==='vertraege')return renderContracts();
+  if(v==='vertraege-antraege')return renderApps();
+  if(v==='vertraege-fristen')return renderDeadlines();
+  if(v==='vertraege-dokumente')return renderDocs();
+  if(v==='marketing-marken')return renderBrands();
+  if(v==='marketing-quellen')return renderSources();
+  if(v==='team')return renderTeam();
+  if(v==='einstellungen')return renderSettings();
+  return renderDash();
+}
+function logHtml(L){return '<div class="log">'+L.slice().sort((a,b)=>b.t-a.t).map(e=>'<div>'+esc(e.x)+'<small>'+esc(fmtFull(e.t))+'</small></div>').join('')+'</div>';}
+function custPanel(c){
+  const V=S.contracts.filter(v=>v.cust===c.id);
+  return '<div class="veil" data-a="closeveil"><div class="panel" data-stop="1"><button class="close" data-a="close" aria-label="Schließen">✕</button>'+
+   '<span class="chip">'+brandDot(c.brand)+esc(c.brand)+'</span> <span class="chip">'+c.typ+'</span><h2 style="margin-top:10px">'+esc(c.name)+'</h2><p class="mut" style="margin:4px 0 0">Kunde '+c.id+' seit '+fd(c.seit)+' · Testdaten</p>'+
+   '<div class="sec"><h3>Stammdaten</h3><div style="font-size:14px;line-height:1.7">Telefon: <b>'+esc(c.phone)+'</b><br>E-Mail: <b>'+esc(c.email)+'</b><br>Ort: <b>'+esc(c.ort)+'</b><br>Zuständig: <b>'+esc(c.owner)+'</b> · Quelle: <b>'+esc(c.quelle||'-')+'</b></div><p style="margin:8px 0 0;font-size:12px;color:#8a6a1c">Nur Name, Telefon und E-Mail. Keine Gesundheitsangaben.</p></div>'+
+   '<div class="sec"><h3>Kontaktpflege</h3><p style="margin:0 0 10px">Nächster Kontakt: '+pflegeChip(c)+'</p><button class="btn small" data-a="pflegedone">Kontakt erledigt, nächster in 90 Tagen</button></div>'+
+   '<div class="sec"><h3>Verträge (Testdaten)</h3>'+(V.length?V.map(v=>'<div class="docrow rowlink" data-a="openctr" data-id="'+v.id+'"><div><b>'+v.id+'</b> '+esc(v.sparte)+'<div class="mut">'+esc(v.ges)+'</div></div>'+vChip(v.status)+'</div>').join(''):'<p class="mut" style="margin:0">Noch kein Vertrag.</p>')+'<div style="margin-top:10px"><button class="btn small ghost" data-a="newctr">+ Vertragsentwurf anlegen</button></div></div>'+
+   '<div class="sec"><h3>Verlauf</h3>'+logHtml(c.log)+'<div class="f" style="margin-top:6px"><label>Notiz hinzufügen<input id="cnote" placeholder="Nur Kontaktverlauf, keine Gesundheitsdaten"></label><div><button class="btn small ghost" data-a="addcnote">Notiz speichern</button></div></div></div></div></div>';
+}
+function ctrPanel(v){
+  const c=cust(v.cust),i=VSTAT.indexOf(v.status);
+  return '<div class="veil" data-a="closeveil"><div class="panel" data-stop="1"><button class="close" data-a="close" aria-label="Schließen">✕</button>'+
+   vChip(v.status)+' <span class="chip">'+v.id+'</span><h2 style="margin-top:10px">'+esc(v.sparte)+'</h2><p class="mut" style="margin:4px 0 0">'+esc(c.name)+'</p>'+
+   '<div class="hint warn" style="margin-top:12px">Testdaten. Nichts wird an eine Gesellschaft übermittelt.</div>'+
+   '<div class="stepper">'+VSTAT.map((s,j)=>'<button class="stp '+(j<i?'done':j===i?'on':'')+'" data-a="vstage" data-st="'+s+'">'+s+'</button>').join('')+'</div>'+
+   '<div class="sec"><h3>Eckdaten</h3><div style="font-size:14px;line-height:1.7">Gesellschaft: <b>'+esc(v.ges)+'</b><br>Tarif: <b>'+v.tarif+'</b><br>Beitrag: <b>'+v.praemie+' € im Monat</b> (erfundener Wert)<br>Beginn: <b>'+fd(v.beginn)+'</b> · Hauptfälligkeit: <b>'+v.haupt+'</b><br>Kündigungsfrist: <b>'+v.frist+' Tage</b></div></div>'+
+   '<div class="sec"><h3>Prüfpunkte vor der Einreichung</h3>'+CHECKS.map(k=>'<label class="chk2"><input type="checkbox" data-a="chk" data-k="'+k[0]+'"'+(v.checks[k[0]]?' checked':'')+'> '+k[1]+'</label>').join('')+'</div>'+
+   '<div class="sec"><h3>Verlauf</h3>'+logHtml(v.log)+'</div>'+
+   '<div style="margin-top:14px"><button class="btn small ghost" data-a="opencust" data-id="'+c.id+'">Zum Kunden</button></div></div></div>';
+}
+function custModal(){
+  return '<div class="veil center" data-a="closeveil2"><div class="modal" data-stop="1"><button class="close" data-a="closehand">✕</button><h2>Testkunde anlegen</h2><p>Bitte nur erfundene Daten.</p><form id="cf" class="f"><label>Name<input id="c-name" value="Neue Person (Test)" required></label><div class="two"><label>Art<select id="c-typ">'+opts(['Privat','Firma'],'Privat')+'</select></label><label>Marke<select id="c-brand">'+opts(Object.keys(BRANDS),'vorsorge³')+'</select></label></div><div class="two"><label>Telefon<input id="c-phone" value="0541 000 0000"></label><label>E-Mail<input id="c-email" value="test@example.invalid"></label></div><div style="display:flex;gap:10px"><button class="btn gold" type="submit">Anlegen</button><button type="button" class="btn ghost" data-a="closehand">Abbrechen</button></div></form></div></div>';
+}
+function ctrModal(){
+  return '<div class="veil center" data-a="closeveil2"><div class="modal" data-stop="1"><button class="close" data-a="closehand">✕</button><h2>Vertragsentwurf anlegen</h2><p>Nur ein Entwurf mit erfundenen Werten. Es entsteht kein echter Vertrag.</p><form id="vf" class="f"><label>Sparte<select id="v-sp">'+opts(SPARTEN,SPARTEN[0])+'</select></label><div class="two"><label>Gesellschaft<select id="v-ges">'+opts(GESELL,GESELL[0])+'</select></label><label>Tarif<select id="v-tar">'+opts(TARIFE,TARIFE[0])+'</select></label></div><label>Beitrag im Monat (Testwert)<input id="v-pr" value="40,00"></label><div style="display:flex;gap:10px"><button class="btn gold" type="submit">Entwurf anlegen</button><button type="button" class="btn ghost" data-a="closehand">Abbrechen</button></div></form></div></div>';
+}
+
+function custBlock(l){
+  const c=custOfLead(l);
+  return '<div class="sec"><h3>Kunde (Vorbereitung)</h3>'+(c?'<p style="margin:0 0 10px;font-size:14px">Als Kunde angelegt: <b>'+c.id+'</b></p><button class="btn small ghost" data-a="opencust" data-id="'+c.id+'">Zum Kunden</button>':'<p style="margin:0 0 10px;font-size:14px">Abgeschlossene Anfrage als Testkunde übernehmen.</p><button class="btn small" data-a="mkcust">Als Kunde anlegen</button>')+'</div>';
+}
+
 /* ---------- Rendering ---------- */
 function render(){
-  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));
+  renderNav();
+  document.querySelectorAll('#nav button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));
   const bd=document.querySelector('.board'),sl=bd?bd.scrollLeft:0;
-  $('#main').innerHTML=S.view==='pipeline'?renderPipeline():S.view==='dashboard'?renderDash():S.view==='anfragen'?renderRequests():renderOverview();
+  $('#main').innerHTML=viewHtml();
   const nb=document.querySelector('.board');if(nb&&sl)nb.scrollLeft=sl;
   const od=S.leads.filter(overdue).length,tdn=S.leads.filter(today).length,nw=S.leads.filter(l=>l.status==='Neu').length;
   const bt=$('#b-task'),br=$('#b-req');
@@ -651,9 +873,13 @@ function render(){
 function renderLayer(){
   const l=S.open&&S.leads.find(x=>x.id===S.open);
   let html='';
-  if(l)html+=drawer(l);
+  if(S.openV&&ctr(S.openV))html+=ctrPanel(ctr(S.openV));
+  else if(S.openC&&cust(S.openC))html+=custPanel(cust(S.openC));
+  else if(l)html+=drawer(l);
   if(S.modal==='new')html+=newModal();
   if(S.modal==='hand'&&l)html+=handoffModal(l);
+  if(S.modal==='cust')html+=custModal();
+  if(S.modal==='ctr')html+=ctrModal();
   const keep=$('#layer').querySelector('.panel');
   const sc=keep?keep.scrollTop:0;
   $('#layer').innerHTML=html;
@@ -662,7 +888,7 @@ function renderLayer(){
 function toast(t){
   const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),3200);
 }
-function setView(v){S.view=v;S.open=null;S.modal=null;if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);render();window.scrollTo(0,0);}
+function setView(v){S.menu=false;S.view=v;S.open=null;S.openC=null;S.openV=null;S.modal=null;if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);render();window.scrollTo(0,0);}
 function lead(id){return S.leads.find(l=>l.id===id);}
 function addLog(l,x){l.log.push({t:Date.now(),x});}
 
@@ -672,9 +898,24 @@ document.addEventListener('click',e=>{
   if(!t)return;
   const a=t.dataset.a;
   if(a==='closeveil'||a==='closeveil2'){if(e.target.closest('[data-stop]'))return;
-    if(a==='closeveil'){S.open=null;S.modal=null;}else S.modal=null;renderLayer();return;}
+    if(a==='closeveil'){S.open=null;S.openC=null;S.openV=null;S.modal=null;}else S.modal=null;renderLayer();return;}
   if(e.target.closest('[data-stop]')&&(a==='open'))return;
   if(a==='view'){setView(t.dataset.v);}
+  else if(a==='grp'){const g=t.dataset.g;S.nav[g]=S.nav[g]===false;render();}
+  else if(a==='menu'){S.menu=!S.menu;render();}
+  else if(a==='opencust'){S.openC=t.dataset.id;S.openV=null;S.open=null;renderLayer();}
+  else if(a==='openctr'){S.openV=t.dataset.id;S.open=null;renderLayer();}
+  else if(a==='newcust'){S.modal='cust';renderLayer();}
+  else if(a==='newctr'){S.modal='ctr';renderLayer();}
+  else if(a==='pflegedone'){const c=cust(S.openC);c.pflege=Date.now()+90*864e5;c.log.push({t:Date.now(),x:'Kontaktpflege erledigt. Nächster Kontakt in 90 Tagen.'});toast('Kontaktpflege eingetragen.');render();}
+  else if(a==='addcnote'){const c=cust(S.openC),v=$('#cnote').value.trim();if(!v){toast('Bitte eine Notiz eintragen.');return;}c.log.push({t:Date.now(),x:v});toast('Notiz gespeichert.');render();}
+  else if(a==='vstage'){const v=ctr(S.openV),st=t.dataset.st;
+    if((st==='Eingereicht'||st==='Aktiv')&&!(v.checks.beratung&&v.checks.einw&&v.checks.antrag)){toast('Erst alle drei Prüfpunkte abhaken.');return;}
+    v.status=st;v.log.push({t:Date.now(),x:'Stand: '+st+' (nur Dummy, nichts übermittelt).'});render();}
+  else if(a==='chk'){const v=ctr(S.openV);v.checks[t.dataset.k]=t.checked;v.log.push({t:Date.now(),x:'Prüfpunkt '+(t.checked?'erfüllt':'zurückgenommen')+'.'});render();}
+  else if(a==='mkcust'){const l=lead(S.open);if(custOfLead(l)){return;}
+    const c={id:'K-'+(100+S.cust.length+1+Math.floor(Math.random()*0)),typ:/GmbH|OHG/.test(l.name)?'Firma':'Privat',ort:'Musterstadt',phone:l.phone,email:l.email,name:l.name,brand:l.brand,owner:l.owner==='Nicht zugeteilt'?'Lisa':l.owner,quelle:l.source,seit:Date.now(),pflege:Date.now()+90*864e5,leadId:l.id,log:[{t:Date.now(),x:'Aus der Anfrage übernommen (Testdaten).'}]};
+    S.cust.push(c);S.open=null;S.openC=c.id;toast('Testkunde angelegt.');render();}
   else if(a==='adv'){const l=lead(t.dataset.id);moveTo(l,NEXT[l.status]);}
   else if(a==='lost'){moveTo(lead(t.dataset.id),'Kein Interesse');}
   else if(a==='reopen'){moveTo(lead(t.dataset.id),'Neu');}
@@ -688,7 +929,7 @@ document.addEventListener('click',e=>{
   else if(a==='mode'){S.mode=t.dataset.m;render();}
   else if(a==='quick'){S.f.quick=t.dataset.q;S.view='anfragen';history.replaceState(null,'','#anfragen');render();window.scrollTo(0,0);}
   else if(a==='open'){S.open=t.dataset.id;renderLayer();}
-  else if(a==='close'){S.open=null;S.modal=null;renderLayer();}
+  else if(a==='close'){S.open=null;S.openC=null;S.openV=null;S.modal=null;renderLayer();}
   else if(a==='newform'){S.modal='new';renderLayer();}
   else if(a==='closehand'){S.modal=null;renderLayer();}
   else if(a==='handoff'){S.modal='hand';renderLayer();}
@@ -738,7 +979,17 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('input',e=>{
   if(e.target.id==='pfq'){S.pf.q=e.target.value;$('#pipeArea').innerHTML=pipeArea();}
+  if(e.target.id==='cq'){S.cq=e.target.value;render();const i=$('#cq');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}}
   if(e.target.id==='fq'){S.f.q=e.target.value;$('#leadArea').innerHTML=leadArea();}
+});
+document.addEventListener('submit',e=>{
+  if(e.target.id==='cf'){e.preventDefault();
+    const c={id:'K-'+(100+S.cust.length+1),typ:$('#c-typ').value,ort:'Musterstadt',phone:$('#c-phone').value,email:$('#c-email').value,name:$('#c-name').value.trim().replace(/\s*\(Test\)\s*$/,'')+' (Test)',brand:$('#c-brand').value,owner:'Lisa',quelle:'Telefon',seit:Date.now(),pflege:Date.now()+90*864e5,log:[{t:Date.now(),x:'Kunde angelegt (Testdaten).'}]};
+    S.cust.push(c);S.modal=null;S.openC=c.id;toast('Testkunde angelegt.');render();return;}
+  if(e.target.id==='vf'){e.preventDefault();const c=cust(S.openC);
+    const n=1001+S.contracts.length;
+    S.contracts.push({id:'V-'+n,cust:c.id,sparte:$('#v-sp').value,ges:$('#v-ges').value,tarif:$('#v-tar').value,status:'Entwurf',beginn:Date.now()+30*864e5,haupt:'01.01.',frist:90,praemie:$('#v-pr').value||'0,00',checks:{beratung:false,einw:false,antrag:false},log:[{t:Date.now(),x:'Vertragsentwurf angelegt (Testdaten).'}]});
+    c.log.push({t:Date.now(),x:'Vertragsentwurf V-'+n+' angelegt.'});S.modal=null;S.openV='V-'+n;toast('Entwurf angelegt.');render();return;}
 });
 document.addEventListener('submit',e=>{
   if(e.target.id!=='nf')return;
@@ -765,14 +1016,14 @@ document.addEventListener('drop',e=>{
   const st=c.dataset.drop,l=lead(dragId);dragId=null;
   moveTo(l,st);
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(S.open||S.modal)){if(S.modal)S.modal=null;else S.open=null;renderLayer();}});
-window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(['pipeline','dashboard','ueberblick','anfragen'].includes(v)&&v!==S.view){S.view=v;S.open=null;S.modal=null;render();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(S.open||S.openC||S.openV||S.modal)){if(S.modal)S.modal=null;else if(S.openV)S.openV=null;else{S.open=null;S.openC=null;}renderLayer();}});
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS.includes(v)&&v!==S.view){S.menu=false;S.view=v;S.open=null;S.openC=null;S.openV=null;S.modal=null;render();}});
 
 function start(d){
   S=(d&&d.leads)?d:seed();
-  S.modal=null;S.mode='liste';if(!S.pf)S.pf={q:'',brand:'',owner:'',source:'',due:false};
+  if(!S.cust){const c=seedCrm(S.leads);S.cust=c.cust;S.contracts=c.contracts;}S.nav=S.nav||{};S.menu=false;S.openC=null;S.openV=null;S.modal=null;S.mode='liste';if(!S.pf)S.pf={q:'',brand:'',owner:'',source:'',due:false};
   const v=location.hash.slice(1);
-  if(['pipeline','dashboard','ueberblick','anfragen'].includes(v))S.view=v;
+  if(VIEWS.includes(v))S.view=v;
   window.__reset=()=>{S=seed();render();};
   render();
 }
